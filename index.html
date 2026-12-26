@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102d26">
+<title>JUNIOR CELL Service Center</title>
+<style>
+:root{--green:#147653;--dark:#102d26;--bg:#f3f6f4;--border:#e3eae5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial;color:#1d2923;padding-bottom:80px}
+header{background:linear-gradient(135deg,#102d26,#176344);color:white;padding:22px 17px;border-radius:0 0 24px 24px}
+header h2{margin:0}
+header small{color:#c4dfd1}
+.container{padding:15px;max-width:650px;margin:auto}
+.page{display:none}.page.active{display:block}
+.card{background:white;border:1px solid var(--border);padding:15px;border-radius:15px;margin-bottom:12px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:white;border-radius:12px;padding:14px;border:1px solid var(--border)}
+.stat strong{display:block;font-size:25px;margin-top:8px}
+label{font-size:12px;font-weight:bold;display:block;margin-bottom:6px}
+.field{margin-bottom:13px}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--border);border-radius:9px;background:#fbfcfb;color:#222;font:inherit}
+button{border:0;border-radius:10px;padding:12px;font-weight:bold;cursor:pointer}
+.primary{background:var(--green);color:white}
+.secondary{background:#eaf5ef;color:var(--green)}
+.full{width:100%}
+.heading{font-size:19px;font-weight:bold;margin:10px 0 15px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:10px 2px;z-index:5}
+.nav button{background:white;color:#778078;font-size:10px;padding:5px;display:grid;gap:5px}
+.nav button.active{color:var(--green)}
+.nav span{font-size:20px}
+.service{background:white;border:1px solid var(--border);padding:14px;border-radius:13px;margin-bottom:10px}
+.service p{font-size:12px;color:#78837c;margin:6px 0}
+.status{padding:5px 8px;border-radius:20px;font-size:10px;font-weight:bold}
+.check{background:#fff0d5;color:#9b6900}
+.work{background:#e1f0ff;color:#236aab}
+.done{background:#dcf6e6;color:#16834d}
+.actions{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.actions button{flex:1;font-size:11px;padding:10px 5px}
+.receipt{display:none}
+@media print{
+ @page{size:58mm auto;margin:2mm}
+ body *{visibility:hidden!important}
+ #receipt,#receipt *{visibility:visible!important}
+ #receipt{display:block!important;position:absolute;top:0;left:0;width:54mm;background:white;color:black;font-family:monospace;font-size:10px;line-height:1.4}
+ #receipt h2{text-align:center;font-size:16px}
+ #receipt hr{border:0;border-top:1px dashed black}
+}
+</style>
+</head>
+<body>
+<header>
+ <h2>📱 JUNIOR CELL</h2>
+ <small>SERVICE CENTER MANAGEMENT</small>
+ <p style="font-size:11px;margin-bottom:0">Jl. Sumatra Wetan Kali Balung<br>WA: 088991638913</p>
+</header>
+<main class="container">
+<section id="dashboard" class="page active">
+ <div class="heading">Dashboard Service</div>
+ <div class="stats">
+  <div class="stat">Total Service<strong id="total">0</strong></div>
+  <div class="stat">Pengecekan<strong id="checking">0</strong></div>
+  <div class="stat">Pengerjaan<strong id="working">0</strong></div>
+  <div class="stat">Selesai<strong id="finished">0</strong></div>
+ </div>
+ <div class="card" style="margin-top:15px">
+  <h3>Selamat datang!</h3>
+  <button class="primary full" onclick="show('form')">+ SERVICE BARU</button>
+ </div>
+ <h3>Service terbaru</h3><div id="recent"></div>
+</section>
+<section id="form" class="page">
+ <div class="heading">Penerimaan Service HP</div>
+ <div class="card">
+  <h4>01. Biodata pelanggan</h4>
+  <div class="field"><label>Nama pelanggan *</label><input id="name" placeholder="Nama lengkap"></div>
+  <div class="field"><label>Nomor WhatsApp *</label><input id="wa" type="tel" placeholder="08xxxxxxxxxx"></div>
+  <div class="field"><label>Alamat</label><textarea id="address"></textarea></div>
+  <hr>
+  <h4>02. Identitas HP</h4>
+  <div class="row">
+   <div class="field"><label>Merek *</label><input id="brand" placeholder="Samsung"></div>
+   <div class="field"><label>Tipe *</label><input id="model" placeholder="A15"></div>
+  </div>
+  <div class="field"><label>Warna HP</label><input id="color"></div>
+  <div class="field"><label>Kelengkapan</label><input id="accessories" placeholder="Unit saja / charger"></div>
+  <hr>
+  <h4>03. Analisa kerusakan</h4>
+  <div class="field"><label>Jenis kerusakan *</label>
+   <select id="kind">
+    <option value="">Pilih kerusakan</option>
+    <option>LCD / Touchscreen</option><option>Baterai</option>
+    <option>Mesin / Mati total</option><option>IC Charger</option>
+    <option>Software</option><option>Sinyal / Jaringan</option>
+    <option>Kamera</option><option>Speaker / Mikrofon</option>
+    <option>Kena air</option><option>Lainnya</option>
+   </select>
+  </div>
+  <div class="field"><label>Analisa kerusakan *</label><textarea id="analysis" rows="4"></textarea></div>
+  <div class="field"><label>Catatan teknisi</label><textarea id="notes"></textarea></div>
+  <div class="field"><label>Estimasi biaya (Rp)</label><input id="cost" type="number" min="0"></div>
+  <p style="background:#eaf5ef;padding:12px;border-radius:8px;font-size:12px">Status awal: PENGECEKAN</p>
+  <button class="primary full" onclick="saveService()">SIMPAN SERVICE</button>
+ </div>
+</section>
+<section id="services" class="page">
+ <div class="heading">Data Service</div>
+ <input id="search" placeholder="Cari pelanggan / nomor nota / HP..." oninput="renderServices()">
+ <select id="filter" style="margin:10px 0" onchange="renderServices()">
+  <option value="">Semua status</option><option>Pengecekan</option><option>Pengerjaan</option><option>Selesai</option>
+ </select>
+ <div id="serviceList"></div>
+</section>
+<section id="reports" class="page">
+ <div class="heading">Rekap Bulanan</div>
+ <div class="card">
+  <label>Pilih bulan</label><input type="month" id="month" onchange="renderReports()">
+  <div class="stats" style="margin-top:12px">
+   <div class="stat">Total<strong id="mTotal">0</strong></div>
+   <div class="stat">Pengecekan<strong id="mCheck">0</strong></div>
+   <div class="stat">Pengerjaan<strong id="mWork">0</strong></div>
+   <div class="stat">Selesai<strong id="mDone">0</strong></div>
+  </div>
+  <button class="primary full" style="margin-top:12px" onclick="exportCSV()">DOWNLOAD EXCEL</button>
+ </div>
+ <div id="monthList"></div>
+</section>
+<section id="settings" class="page">
+ <div class="heading">Pengaturan & Backup</div>
+ <div class="card">
+  <h3>JUNIOR CELL</h3>
+  <p>Jl. Sumatra Wetan Kali Balung</p>
+  <p>088991638913</p>
+  <button class="primary full" onclick="backup()">BACKUP DATABASE</button>
+  <hr>
+  <label>Pulihkan data JSON</label>
+  <input type="file" id="restoreFile" accept=".json">
+  <button class="secondary full" style="margin-top:10px" onclick="restore()">RESTORE DATABASE</button>
+ </div>
+</section>
+</main>
+<nav class="nav">
+ <button class="active" onclick="show('dashboard',this)"><span>🏠</span>Home</button>
+ <button onclick="show('form',this)"><span>➕</span>Service</button>
+ <button onclick="show('services',this)"><span>📱</span>Data</button>
+ <button onclick="show('reports',this)"><span>📊</span>Rekap</button>
+ <button onclick="show('settings',this)"><span>⚙️</span>Pengaturan</button>
+</nav>
+<div id="receipt" class="receipt"></div>
+<script>
+const DB="JUNIOR_CELL_PREMIUM_V1";
+let services=[];
+try{services=JSON.parse(localStorage.getItem(DB)||"[]");if(!Array.isArray(services))services=[]}catch(e){}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>"Rp"+Number(n||0).toLocaleString("id-ID");
+const dateText=d=>new Date(d).toLocaleString("id-ID");
+function save(){try{localStorage.setItem(DB,JSON.stringify(services));return true}catch(e){alert("Gagal menyimpan. Backup data!");return false}}
+function show(id,btn){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ $(id).classList.add("active");
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+ else {let b=document.querySelector('.nav button[onclick*="\''+id+'\'"]');if(b)b.classList.add("active")}
+ renderAll();window.scrollTo(0,0);
+}
+function badge(s){return '<span class="status '+(s==="Selesai"?"done":s==="Pengerjaan"?"work":"check")+'">'+esc(s.toUpperCase())+'</span>'}
+function saveService(){
+ const v=id=>$(id).value.trim();
+ if(!v("name")||!v("wa")||!v("brand")||!v("model")||!v("kind")||!v("analysis")){alert("Lengkapi data wajib!");return}
+ const now=new Date();
+ const r={id:String(Date.now()),code:"JC-"+now.getFullYear()+String(now.getMonth()+1).padStart(2,"0")+String(now.getDate()).padStart(2,"0")+"-"+String(Date.now()).slice(-5),name:v("name"),wa:v("wa"),address:v("address"),brand:v("brand"),model:v("model"),color:v("color"),accessories:v("accessories"),kind:v("kind"),analysis:v("analysis"),notes:v("notes"),cost:Number(v("cost"))||0,status:"Pengecekan",date:now.toISOString(),history:[{status:"Pengecekan",date:now.toISOString()}],picked:false};
+ services.unshift(r);if(!save()){services.shift();return}
+ ["name","wa","address","brand","model","color","accessories","kind","analysis","notes","cost"].forEach(id=>$(id).value="");
+ alert("Service berhasil disimpan. Nomor: "+r.code);show("services");
+}
+function updateStatus(id,s){
+ const r=services.find(x=>x.id===id);if(!r)return;
+ const old=r.status;r.status=s;
+ r.history??=[];r.history.push({status:s,date:new Date().toISOString()});
+ if(s==="Selesai")r.finishedAt=new Date().toISOString();
+ if(!save()){r.status=old;return}renderAll();
+}
+function renderServices(){
+ if(!$("serviceList"))return;
+ const q=$("search").value.toLowerCase(),f=$("filter").value;
+ const list=services.filter(r=>[r.code,r.name,r.wa,r.brand,r.model,r.kind].join(" ").toLowerCase().includes(q)&&(!f||r.status===f));
+ $("serviceList").innerHTML=list.length?list.map(r=>`
+ <div class="service">
+ <b>${esc(r.name)}</b> ${badge(r.status)}
+ <p>${esc(r.code)} · ${esc(r.brand)} ${esc(r.model)}</p>
+ <p>WA: ${esc(r.wa)}</p><p>Kerusakan: ${esc(r.kind)}</p>
+ <p>Masuk: ${dateText(r.date)}</p>
+ <label>Ubah status</label>
+ <select onchange="updateStatus('${r.id}',this.value)">
+ ${["Pengecekan","Pengerjaan","Selesai"].map(s=>`<option ${s===r.status?"selected":""}>${s}</option>`).join("")}
+ </select>
+ <div class="actions">
+ <button class="secondary" onclick="detail('${r.id}')">DETAIL</button>
+ <button class="primary" onclick="printReceipt('${r.id}',false)">CETAK NOTA</button>
+<button class="primary" onclick="printReceipt('${r.id}',false)">
+ CETAK NOTA 58MM
+</button>
+
+${r.status==="Selesai"&&!r.picked
+ ? `<button class="primary" onclick="printReceipt('${r.id}',true)">CETAK PENGAMBILAN</button>`
+ : ""}
+ </div>${r.picked?'<p>✓ UNIT SUDAH DIAMBIL</p>':""}
+ </div>`).join(""):'<p>Belum ada data service.</p>';
+}
+function detail(id){const r=services.find(x=>x.id===id);if(r)alert("No: "+r.code+"\nNama: "+r.name+"\nWA: "+r.wa+"\nAlamat: "+r.address+"\nHP: "+r.brand+" "+r.model+"\nKerusakan: "+r.kind+"\nAnalisa: "+r.analysis+"\nStatus: "+r.status+"\nBiaya: "+money(r.cost))}
+function printReceipt(id,pickup){
+ const r=services.find(x=>x.id===id);if(!r)return;
+ if(pickup&&r.status!=="Selesai"){alert("Service belum selesai!");return}
+ if(pickup&&!r.picked){if(!confirm("Konfirmasi unit telah diambil?"))return;r.picked=true;r.pickedAt=new Date().toISOString();save()}
+ $("receipt").innerHTML=`
+ <h2>JUNIOR CELL</h2><p style="text-align:center">SERVICE HP</p>
+ <p style="text-align:center">Jl. Sumatra Wetan Kali Balung</p>
+ <p style="text-align:center">WA: 088991638913</p><hr>
+ <h3 style="text-align:center">${pickup?"BUKTI PENGAMBILAN":"BUKTI SERVICE"}</h3>
+ <p>No: ${esc(r.code)}</p><p>Tanggal: ${dateText(r.date)}</p><hr>
+ <b>PELANGGAN</b><p>Nama: ${esc(r.name)}</p><p>WA: ${esc(r.wa)}</p><p>Alamat: ${esc(r.address||"-")}</p>
+ <hr><b>IDENTITAS HP</b><p>${esc(r.brand)} ${esc(r.model)}</p><p>Warna: ${esc(r.color||"-")}</p><p>Kelengkapan: ${esc(r.accessories||"-")}</p>
+ <hr><b>KERUSAKAN</b><p>${esc(r.kind)}</p><p>${esc(r.analysis)}</p><p>Catatan: ${esc(r.notes||"-")}</p>
+ <hr><p>Status: ${esc(r.status)}</p><p>Biaya estimasi: ${money(r.cost)}</p>
+ <hr><p style="text-align:center">Terima kasih telah mempercayakan service HP Anda kepada JUNIOR CELL.</p>
+ <p style="text-align:center;margin-top:20px">Tanda tangan pelanggan</p><p style="text-align:center;margin-top:25px">(________________)</p>`;
+ renderAll();setTimeout(()=>window.print(),250);
+}
+function renderDashboard(){
+ $("total").textContent=services.length;
+ $("checking").textContent=services.filter(r=>r.status==="Pengecekan").length;
+ $("working").textContent=services.filter(r=>r.status==="Pengerjaan").length;
+ $("finished").textContent=services.filter(r=>r.status==="Selesai").length;
+ $("recent").innerHTML=services.slice(0,4).map(r=>`<div class="service"><b>${esc(r.name)}</b><p>${esc(r.brand)} ${esc(r.model)} · ${esc(r.code)}</p>${badge(r.status)}</div>`).join("")||"Belum ada service.";
+}
+function renderReports(){
+ const m=$("month").value;if(!m)return;
+ const a=services.filter(r=>r.date.slice(0,7)===m);
+ $("mTotal").textContent=a.length;
+ $("mCheck").textContent=a.filter(r=>r.status==="Pengecekan").length;
+ $("mWork").textContent=a.filter(r=>r.status==="Pengerjaan").length;
+ $("mDone").textContent=a.filter(r=>r.status==="Selesai").length;
+ $("monthList").innerHTML=a.map(r=>`<div class="service"><b>${esc(r.code)} · ${esc(r.name)}</b><p>${esc(r.brand)} ${esc(r.model)}</p>${badge(r.status)}</div>`).join("")||"Belum ada data.";
+}
+function exportCSV(){
+ const m=$("month").value,a=services.filter(r=>r.date.slice(0,7)===m);
+ const rows=[["Nomor","Tanggal","Nama","WA","Alamat","Merek","Tipe","Kerusakan","Analisa","Status","Biaya","Diambil"],...a.map(r=>[r.code,r.date,r.name,r.wa,r.address,r.brand,r.model,r.kind,r.analysis,r.status,r.cost,r.picked?"Ya":"Tidak"])];
+ const csv="\ufeff"+rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
+ const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));const a1=document.createElement("a");a1.href=url;a1.download="Rekap-Junior-Cell-"+m+".csv";a1.click();URL.revokeObjectURL(url);
+}
+function backup(){
+ const url=URL.createObjectURL(new Blob([JSON.stringify(services,null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="Backup-Junior-Cell.json";a.click();URL.revokeObjectURL(url);
+}
+function restore(){
+ const f=$("restoreFile").files[0];if(!f)return alert("Pilih file JSON dahulu");
+ const reader=new FileReader();reader.onload=()=>{
+ try{const data=JSON.parse(reader.result);if(!Array.isArray(data)||data.some(r=>!r.id||!r.code||!r.name||!r.date))throw Error();if(!confirm("Ganti database sekarang?"))return;services=data;if(save()){renderAll();alert("Backup berhasil dipulihkan")}}catch(e){alert("File backup tidak valid")}
+ };reader.readAsText(f);
+}
+function renderAll(){renderDashboard();renderServices();renderReports()}
+$("month").value=new Date().getFullYear()+"-"+String(new Date().getMonth()+1).padStart(2,"0");
+renderAll();
+</script>
+</body>
+</html>
