@@ -667,27 +667,6 @@ const isDone=r.status==="Selesai";
 const hasWarranty=Number(r.warrantyDays)>0;
 const end=warrantyEnd(r);
 
-let warning="";
-
-if(!isDone){
-warning=`
-<div class="line"></div>
-<p class="center"><b>PERHATIAN!</b></p>
-<p class="warning">
-Harap nota disimpan dan jangan sampai hilang.
-Wajib dibawa saat pengambilan unit atau klaim garansi.
-Nota hilang, garansi hangus dan unit tidak diberikan.
-</p>`;
-}else{
-warning=`
-<div class="line"></div>
-<p class="center"><b>PERHATIAN GARANSI!</b></p>
-<p class="warning">
-Nota jangan sampai hilang selama masa garansi aktif.
-Nota hilang, garansi tidak berlaku.
-</p>`;
-}
-
 return `
 <h2>JUNIOR CELL</h2>
 <p class="center"><b>SERVICE CENTER</b></p>
@@ -695,7 +674,7 @@ return `
 <p class="center">WA: 088991638913</p>
 <div class="line"></div>
 
-<h3>${pickup?"BUKTI PENGAMBILAN":"NOTA SERVICE"}</h3>
+<h3>${pickup?"BUKTI PENGAMBILAN":"BUKTI PENERIMAAN SERVICE"}</h3>
 <p>No: <b>${esc(r.code)}</b></p>
 <p>Tanggal: ${esc(dateText(r.date))}</p>
 <div class="line"></div>
@@ -719,20 +698,33 @@ ${r.notes?`<p>Catatan: ${esc(r.notes)}</p>`:""}
 
 <div class="line"></div>
 <p><b>STATUS: ${esc(r.status.toUpperCase())}</b></p>
+
 ${isDone?`
 <p class="total">TOTAL BIAYA: ${money(r.cost)}</p>
 ${hasWarranty?`
 <p><b>GARANSI: ${r.warrantyDays} HARI</b></p>
 <p>Berlaku s/d: <b>${dateOnly(end)}</b></p>
 `:`<p>Garansi: Tidak diberikan</p>`}
-`:`
-<p>Estimasi biaya: <b>${money(r.cost)}</b></p>
-${hasWarranty?`<p>Garansi: ${r.warrantyDays} hari setelah selesai</p>`:""}
-`}
+`:`<p>Estimasi biaya: <b>${money(r.cost)}</b></p>`}
 
 ${pickup?'<p><b>Unit telah diserahkan kepada pelanggan.</b></p>':""}
 
-${warning}
+<div class="line"></div>
+
+${!isDone?`
+<p class="center"><b>PERHATIAN!</b></p>
+<p class="warning">
+Harap nota disimpan dan jangan sampai hilang.
+Wajib dibawa saat pengambilan unit atau klaim garansi.
+Nota hilang, garansi hangus dan unit tidak diberikan.
+</p>
+`:`
+<p class="center"><b>PERHATIAN GARANSI!</b></p>
+<p class="warning">
+Nota jangan sampai hilang selama masa garansi aktif.
+Nota hilang, garansi tidak berlaku.
+</p>
+`}
 
 <div class="line"></div>
 <p class="thanks">TERIMA KASIH</p>
