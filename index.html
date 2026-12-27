@@ -45,15 +45,7 @@ hr{border:0;border-top:1px solid var(--border);margin:15px 0}
 .modal-body{padding:12px;overflow:auto;display:flex;justify-content:center}
 .modal-foot{padding:12px;background:white;border-top:1px solid var(--border);display:flex;gap:8px}
 .modal-foot button{flex:1}
-.paper{background:white;color:#000;width:58mm;max-width:100%;min-height:80px;padding:2.5mm 2mm;margin:auto;font-family:Arial,sans-serif;font-size:9px;line-height:1.2;overflow-wrap:anywhere;box-shadow:0 2px 12px #0002}
-.paper h2{text-align:center;font-size:13px;margin:0 0 1px}
-.paper h3{text-align:center;font-size:10px;margin:4px 0}
-.paper p{margin:2px 0}.paper .center{text-align:center}
-.paper .line{border-top:1px dashed #000;margin:4px 0}
-.paper .section{font-weight:bold;margin-top:4px}
-.paper .thanks{text-align:center;margin-top:7px;font-size:10px;font-weight:bold}
-.paper .warning{font-size:9px;line-height:1.2;font-weight:bold;margin:4px 0}
-.paper .total{font-size:12px;font-weight:bold}
+.paper{background:white;color:#000;width:58mm;max-width:100%;padding:3mm 2mm;margin:auto;font-family:"Courier New",monospace;font-size:10px;line-height:1.28;white-space:pre;overflow-x:auto;box-shadow:0 2px 12px #0002;min-height:80px}
 .printer-status{display:flex;align-items:center;gap:9px;padding:12px;background:#f3f7f4;border:1px solid var(--border);border-radius:10px;margin:12px 0}
 .printer-dot{width:11px;height:11px;border-radius:50%;background:#aaa;flex-shrink:0}
 .printer-dot.connected{background:#16a05d;box-shadow:0 0 0 4px #16a05d22}
@@ -179,7 +171,7 @@ hr{border:0;border-top:1px solid var(--border);margin:15px 0}
 <div id="previewModal" class="modal" role="dialog" aria-modal="true">
 <div class="modal-box">
 <div class="modal-head"><b id="previewTitle">Preview Nota</b><button class="muted" onclick="closePreview()">✕</button></div>
-<div class="modal-body"><div id="previewPaper" class="paper"></div></div>
+<div class="modal-body"><pre id="previewPaper" class="paper"></pre></div>
 <div class="modal-foot">
 <button class="muted" onclick="closePreview()">KEMBALI</button>
 <button class="primary" id="printButton" onclick="confirmPrint()">PRINT</button>
@@ -194,6 +186,7 @@ let services=[];
 let pendingPrint=null;
 let bleDevice=null,bleServer=null,bleCharacteristic=null,bleServiceUUID="",printerBusy=false;
 
+const PAPER_WIDTH=32;
 const BLE_SERVICES=[
 "000018f0-0000-1000-8000-00805f9b34fb",
 "0000ff00-0000-1000-8000-00805f9b34fb",
@@ -327,13 +320,123 @@ else throw new Error("Karakteristik tidak mendukung penulisan data.");
 await new Promise(resolve=>setTimeout(resolve,25));
 }
 }
+
+/* FORMAT NOTA BERSAMA UNTUK PREVIEW DAN PRINTER */
+function fitLine(value,width=PAPER_WIDTH){
+return String(value??"").slice(0,width).padEnd(width," ");
+}
+function centerLine(value,width=PAPER_WIDTH){
+value=String(value??"");
+if(value.length>width)value=value.slice(0,width);
+const left=Math.floor((width-value.length)/2);
+return " ".repeat(left)+value;
+}
+function wrapText(value,width=PAPER_WIDTH){
+const text=String(value??"").replace(/\r/g,"").trim();
+if(!text)return ["-"];
+const result=[];
+text.split(/\n/).forEach(paragraph=>{
+const words=paragraph.split(/\s+/).filter(Boolean);
+if(!words.length){result.push("");return}
+let line="";
+words.forEach(word=>{
+while(word.length>width){
+if(line){result.push(line);line=""}
+result.push(word.slice(0,width));word=word.slice(width);
+}
+if(!line)line=word;
+else if((line+" "+word).length<=width)line+=" "+word;
+else{result.push(line);line=word}
+});
+if(line)result.push(line);
+});
+return result;
+}
+function addWrapped(lines,value,width=PAPER_WIDTH){
+wrapText(value,width).forEach(line=>lines.push(fitLine(line,width)));
+}
+function addLabel(lines,label,value){
+const text=String(value??"-").trim()||"-";
+const prefix=label+": ";
+if(prefix.length+text.length<=PAPER_WIDTH){
+lines.push(fitLine(prefix+text));
+return;
+}
+lines.push(fitLine(prefix));
+addWrapped(lines,text);
+}
+function addSection(lines,title){
+lines.push("-".repeat(PAPER_WIDTH));
+lines.push(fitLine(title));
+}
+function buildReceiptText(r,type){
+const pickup=type==="pickup",isDone=r.status==="Selesai";
+const hasWarranty=Number(r.warrantyDays)>0,end=warrantyEnd(r);
+const lines=[];
+lines.push(centerLine("JUNIOR CELL"));
+lines.push(centerLine("SERVICE HANDPHONE"));
+lines.push(centerLine("Jl. Sumatra Wetan Kali"));
+lines.push(centerLine("Balung"));
+lines.push(centerLine("WA: 088991638913"));
+addSection(lines,pickup?"BUKTI PENGAMBILAN":"BUKTI PENERIMAAN SERVICE");
+addLabel(lines,"No",r.code);
+addLabel(lines,"Tanggal",dateText(r.date));
+addSection(lines,"PELANGGAN");
+addLabel(lines,"Nama",r.name);
+addLabel(lines,"WA",r.wa);
+if(r.address)addLabel(lines,"Alamat",r.address);
+addSection(lines,"IDENTITAS HP");
+addLabel(lines,"HP",String(r.brand||"")+" "+String(r.model||""));
+if(r.color)addLabel(lines,"Warna",r.color);
+addLabel(lines,"Kelengkapan",r.accessories||"-");
+addSection(lines,"KERUSAKAN");
+addLabel(lines,"Jenis",r.kind);
+addLabel(lines,"Analisa",r.analysis);
+if(r.notes)addLabel(lines,"Catatan",r.notes);
+addSection(lines,"STATUS SERVICE");
+lines.push(fitLine(String(r.status||"Pengecekan").toUpperCase()));
+if(isDone){
+addSection(lines,"BIAYA DAN GARANSI");
+addLabel(lines,"Total biaya",costText(r));
+if(hasWarranty){
+addLabel(lines,"Garansi",r.warrantyDays+" hari");
+addLabel(lines,"Berlaku s/d",dateOnly(end));
+}else{
+lines.push(fitLine("Garansi: Tidak diberikan"));
+}
+}else{
+addLabel(lines,"Estimasi biaya",costText(r));
+}
+if(pickup){
+lines.push("-".repeat(PAPER_WIDTH));
+addWrapped(lines,"Unit telah diserahkan kepada pelanggan.");
+}
+lines.push("-".repeat(PAPER_WIDTH));
+if(!isDone){
+lines.push(centerLine("PERHATIAN!"));
+addWrapped(lines,"Harap nota disimpan dan jangan sampai hilang. Wajib dibawa saat pengambilan unit atau klaim garansi. Nota hilang, garansi hangus dan unit tidak diberikan.");
+}else{
+lines.push(centerLine("PERHATIAN GARANSI!"));
+addWrapped(lines,"Nota jangan sampai hilang selama masa garansi aktif. Nota hilang, garansi tidak berlaku.");
+}
+lines.push("-".repeat(PAPER_WIDTH));
+lines.push(centerLine("TERIMA KASIH"));
+lines.push("");
+lines.push("");
+return lines.join("\n");
+}
 function receiptPlainText(r,type){
-const holder=document.createElement("div");holder.innerHTML=buildReceipt(r,type);
-return(holder.innerText||holder.textContent||"").replace(/\r/g,"").replace(/[ \t]+\n/g,"\n").replace(/\n{3,}/g,"\n\n").trim();
+return buildReceiptText(r,type);
 }
 function makeEscPos(text){
 const encoder=new TextEncoder();
-const parts=[new Uint8Array([0x1b,0x40]),new Uint8Array([0x1b,0x61,0x00]),new Uint8Array([0x1b,0x21,0x00]),encoder.encode(text+"\n"),new Uint8Array([0x0a,0x0a,0x0a,0x0a])];
+const parts=[
+new Uint8Array([0x1b,0x40]),
+new Uint8Array([0x1b,0x61,0x00]),
+new Uint8Array([0x1b,0x21,0x00]),
+encoder.encode(text.replace(/\n+$/,"")+"\n"),
+new Uint8Array([0x0a,0x0a,0x0a,0x0a])
+];
 let length=0;parts.forEach(p=>length+=p.length);
 const output=new Uint8Array(length);let offset=0;
 parts.forEach(p=>{output.set(p,offset);offset+=p.length});
@@ -344,8 +447,11 @@ if(printerBusy)throw new Error("Printer sedang mencetak pekerjaan lain.");
 printerBusy=true;
 try{
 if(!bleDevice)throw new Error("Belum ada printer yang dipilih. Hubungkan printer dari Pengaturan terlebih dahulu.");
-if(!bleDevice.gatt.connected||!bleCharacteristic)await openPrinterConnection();
-const bytes=makeEscPos(receiptPlainText(r,type));
+if(!bleDevice.gatt||!bleDevice.gatt.connected||!bleCharacteristic){
+await openPrinterConnection();
+}
+const text=receiptPlainText(r,type);
+const bytes=makeEscPos(text);
 logBLE("Mengirim nota "+r.code+" ("+bytes.length+" byte).");
 await writeBLE(bytes);
 logBLE("Pengiriman nota selesai.");
@@ -356,7 +462,19 @@ async function testPrint(){
 if(!bleDevice){alert("Pilih printer Bluetooth terlebih dahulu.");return}
 try{
 if(!bleCharacteristic||!bleDevice.gatt.connected)await openPrinterConnection();
-const testText="JUNIOR CELL\nSERVICE HANDPHONE\nUNIVERSAL BLE TEST\n------------------------------\nTES KONEKSI BLUETOOTH\nPERANGKAT: "+(bleDevice.name||"PRINTER")+"\n------------------------------\nJika tulisan ini tercetak,\nkoneksi data berhasil.\n\nTERIMA KASIH\n";
+const testText=[
+centerLine("JUNIOR CELL"),
+centerLine("SERVICE HANDPHONE"),
+"-".repeat(PAPER_WIDTH),
+centerLine("TES KONEKSI BLUETOOTH"),
+"-".repeat(PAPER_WIDTH),
+"Perangkat: "+(bleDevice.name||"PRINTER"),
+"Jika tulisan ini tercetak,",
+"koneksi data berhasil.",
+"",
+centerLine("TERIMA KASIH"),
+"",""
+].join("\n");
 await writeBLE(makeEscPos(testText));
 logBLE("Perintah test print berhasil dikirim.");
 alert("Data test print berhasil dikirim. Periksa printer.");
@@ -461,36 +579,15 @@ function detail(id){
 const r=services.find(x=>x.id===id);if(!r)return;
 alert("No: "+r.code+"\nNama: "+r.name+"\nWA: "+r.wa+"\nAlamat: "+(r.address||"-")+"\nHP: "+r.brand+" "+r.model+"\nKerusakan: "+r.kind+"\nAnalisa: "+r.analysis+"\nStatus: "+r.status+"\nBiaya: "+costText(r)+"\nGaransi: "+(r.warrantyDays?r.warrantyDays+" hari":"Tidak ada")+(r.warrantyDays&&r.finishedAt?"\nGaransi berakhir: "+dateOnly(warrantyEnd(r)):""));
 }
-function buildReceipt(r,type){
-const pickup=type==="pickup",isDone=r.status==="Selesai",hasWarranty=Number(r.warrantyDays)>0,end=warrantyEnd(r);
-return `
-<h2>JUNIOR CELL</h2><p class="center"><b>SERVICE HANDPHONE</b></p>
-<p class="center">Jl. Sumatra Wetan Kali Balung</p><p class="center">WA: 088991638913</p>
-<div class="line"></div><h3>${pickup?"BUKTI PENGAMBILAN":"BUKTI PENERIMAAN SERVICE"}</h3>
-<p>No: <b>${esc(r.code)}</b></p><p>Tanggal: ${esc(dateText(r.date))}</p>
-<div class="line"></div><p class="section">PELANGGAN</p>
-<p>Nama: ${esc(r.name)}</p><p>WA: ${esc(r.wa)}</p>${r.address?`<p>Alamat: ${esc(r.address)}</p>`:""}
-<div class="line"></div><p class="section">IDENTITAS HP</p>
-<p>${esc(r.brand)} ${esc(r.model)}</p>${r.color?`<p>Warna: ${esc(r.color)}</p>`:""}
-<p>Kelengkapan: ${esc(r.accessories||"-")}</p>
-<div class="line"></div><p class="section">KERUSAKAN</p>
-<p>${esc(r.kind)}</p><p>${esc(r.analysis)}</p>${r.notes?`<p>Catatan: ${esc(r.notes)}</p>`:""}
-<div class="line"></div><p><b>STATUS: ${esc(r.status.toUpperCase())}</b></p>
-${isDone?`<p class="total">TOTAL BIAYA: ${costText(r)}</p>${hasWarranty?`<p><b>GARANSI: ${r.warrantyDays} HARI</b></p><p>Berlaku s/d: <b>${dateOnly(end)}</b></p>`:`<p>Garansi: Tidak diberikan</p>`}`:`<p>Estimasi biaya: <b>${costText(r)}</b></p>`}
-${pickup?'<p><b>Unit telah diserahkan kepada pelanggan.</b></p>':""}
-<div class="line"></div>
-${!isDone?`<p class="center"><b>PERHATIAN!</b></p><p class="warning">Harap nota disimpan dan jangan sampai hilang. Wajib dibawa saat pengambilan unit atau klaim garansi. Nota hilang, garansi hangus dan unit tidak diberikan.</p>`:`<p class="center"><b>PERHATIAN GARANSI!</b></p><p class="warning">Nota jangan sampai hilang selama masa garansi aktif. Nota hilang, garansi tidak berlaku.</p>`}
-<div class="line"></div><p class="thanks">TERIMA KASIH</p>`;
-}
 
-/* PREVIEW DAN CETAK LANGSUNG KE BLE */
+/* PREVIEW DAN CETAK MENGGUNAKAN FORMAT NOTA YANG SAMA */
 function openPreview(id,type){
 const r=services.find(x=>x.id===id);if(!r)return;
 if(type==="pickup"&&r.status!=="Selesai"){alert("Service belum selesai!");return}
 if(type==="pickup"&&r.picked){alert("Unit ini sudah tercatat diambil.");return}
 pendingPrint={id,type};
 $("previewTitle").textContent=type==="pickup"?"Preview Bukti Pengambilan":"Preview Nota Service";
-$("previewPaper").innerHTML=buildReceipt(r,type);
+$("previewPaper").textContent=buildReceiptText(r,type);
 $("previewModal").classList.add("open");
 }
 function closePreview(){pendingPrint=null;$("previewModal").classList.remove("open")}
@@ -500,26 +597,21 @@ const job={...pendingPrint},r=services.find(x=>x.id===job.id);
 if(!r){closePreview();return}
 if(job.type==="pickup"&&(r.status!=="Selesai"||r.picked)){alert("Status pengambilan sudah berubah. Periksa kembali data service.");closePreview();return}
 const btn=$("printButton");
-btn.disabled=true;
-btn.textContent="MENGIRIM NOTA...";
+btn.disabled=true;btn.textContent="MENGIRIM...";
 try{
-/* Pengiriman langsung ke printer BLE. Tidak membuka dialog cetak Android. */
 await printReceiptBLE(r,job.type);
 if(job.type==="pickup"){
-r.picked=true;
-r.pickedAt=new Date().toISOString();
-if(!save()){r.picked=false;delete r.pickedAt}
+const oldPicked=r.picked,oldPickedAt=r.pickedAt;
+r.picked=true;r.pickedAt=new Date().toISOString();
+if(!save()){r.picked=oldPicked;if(oldPickedAt)r.pickedAt=oldPickedAt;else delete r.pickedAt;}
 }
-closePreview();
-renderAll();
+closePreview();renderAll();
 alert("Nota berhasil dikirim ke printer.");
 }catch(e){
-console.error(e);
-logBLE("Cetak nota gagal: "+e.message);
-alert("Cetak gagal:\n"+e.message+"\n\nPeriksa koneksi printer di Pengaturan.");
+console.error(e);logBLE("Cetak nota gagal: "+e.message);
+alert("Cetak gagal:\n"+e.message+"\n\nPeriksa koneksi printer di Pengaturan. Preview tetap terbuka agar bisa dicoba lagi.");
 }finally{
-btn.disabled=false;
-btn.textContent="PRINT";
+btn.disabled=false;btn.textContent="PRINT";
 }
 }
 
