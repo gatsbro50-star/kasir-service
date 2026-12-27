@@ -317,6 +317,46 @@ renderAll();
 alert("Biaya berhasil diperbarui menjadi "+money(r.cost)+". Nota akan menggunakan biaya terbaru.");
 }
 
+/* EDIT MASA GARANSI SERVICE SELESAI */
+function editWarranty(id){
+const r=services.find(x=>x.id===id);
+if(!r)return;
+
+if(r.status!=="Selesai"){
+alert("Garansi hanya dapat diedit setelah status Selesai.");
+return;
+}
+
+const pilihan=prompt(
+"EDIT MASA GARANSI\n\n0 = Tanpa garansi\n3 = Garansi 3 hari\n7 = Garansi 7 hari\n30 = Garansi 30 hari\n\nMasukkan pilihan:",
+String(r.warrantyDays||0)
+);
+
+if(pilihan===null)return;
+
+const days=Number(pilihan);
+if(![0,3,7,30].includes(days)){
+alert("Pilihan hanya 0, 3, 7, atau 30 hari.");
+return;
+}
+
+const oldDays=r.warrantyDays;
+r.warrantyDays=days;
+
+if(!save()){
+r.warrantyDays=oldDays;
+return;
+}
+
+renderAll();
+
+if(days===0){
+alert("Garansi berhasil diubah menjadi tanpa garansi.");
+}else{
+alert("Garansi berhasil diubah menjadi "+days+" hari.\nBerlaku sampai: "+dateOnly(warrantyEnd(r)));
+}
+}
+
 /* UPDATE STATUS */
 function updateStatus(id,s){
 const r=services.find(x=>x.id===id);
@@ -378,6 +418,12 @@ ${r.status==="Selesai"?`
 <div class="cost-edit">
 <div>BIAYA FINAL: <b>${costText(r)}</b></div>
 <button class="secondary full" style="margin-top:8px" onclick="editCost('${esc(r.id)}')">✏️ EDIT BIAYA</button>
+<div style="margin-top:10px">
+MASA GARANSI:
+<b>${r.warrantyDays?r.warrantyDays+" hari":"Tanpa garansi"}</b>
+${r.warrantyDays&&r.finishedAt?`<p class="small">Berakhir: ${dateOnly(warrantyEnd(r))}</p>`:""}
+</div>
+<button class="secondary full" style="margin-top:8px" onclick="editWarranty('${esc(r.id)}')">🛡️ EDIT GARANSI</button>
 </div>`:""}
 <label>Ubah status</label>
 <select ${r.status==="Dibatalkan"?"disabled":""} onchange="updateStatus('${esc(r.id)}',this.value)">
