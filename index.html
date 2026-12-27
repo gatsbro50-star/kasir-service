@@ -4,46 +4,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102d26">
-<title>JUNIOR CELL Service Center</title>
-
+<title>JUNIOR CELL SERVICE HANDPHONE</title>
 <style>
-:root{
---green:#147653;
---dark:#102d26;
---bg:#f3f6f4;
---border:#e3eae5;
---red:#c0392b;
-}
+:root{--green:#147653;--dark:#102d26;--bg:#f3f6f4;--border:#e3eae5;--red:#c0392b}
 *{box-sizing:border-box}
-body{
-margin:0;background:var(--bg);
-font-family:Arial,sans-serif;color:#1d2923;
-padding-bottom:82px
-}
-header{
-background:linear-gradient(135deg,#102d26,#176344);
-color:white;padding:22px 17px;
-border-radius:0 0 24px 24px
-}
+body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:#1d2923;padding-bottom:82px}
+header{background:linear-gradient(135deg,#102d26,#176344);color:white;padding:22px 17px;border-radius:0 0 24px 24px}
 header h2{margin:0}
 header small{color:#c4dfd1}
 .container{padding:15px;max-width:650px;margin:auto}
 .page{display:none}
 .page.active{display:block}
-.card,.stat,.service{
-background:white;border:1px solid var(--border);
-border-radius:14px
-}
+.card,.stat,.service{background:white;border:1px solid var(--border);border-radius:14px}
 .card{padding:15px;margin-bottom:12px}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .stat{padding:14px}
 .stat strong{display:block;font-size:25px;margin-top:8px}
 label{font-size:12px;font-weight:bold;display:block;margin-bottom:6px}
 .field{margin-bottom:13px}
-input,select,textarea{
-width:100%;padding:12px;border:1px solid var(--border);
-border-radius:9px;background:#fbfcfb;color:#222;font:inherit
-}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--border);border-radius:9px;background:#fbfcfb;color:#222;font:inherit}
 button{border:0;border-radius:10px;padding:12px;font-weight:bold;cursor:pointer}
 .primary{background:var(--green);color:white}
 .secondary{background:#eaf5ef;color:var(--green)}
@@ -52,24 +31,13 @@ button{border:0;border-radius:10px;padding:12px;font-weight:bold;cursor:pointer}
 .full{width:100%}
 .heading{font-size:19px;font-weight:bold;margin:10px 0 15px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.nav{
-position:fixed;bottom:0;left:0;right:0;
-background:white;border-top:1px solid var(--border);
-display:flex;justify-content:space-around;
-padding:9px 2px;z-index:5
-}
-.nav button{
-background:white;color:#778078;font-size:10px;
-padding:5px;display:grid;gap:5px
-}
+.nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:9px 2px;z-index:5}
+.nav button{background:white;color:#778078;font-size:10px;padding:5px;display:grid;gap:5px}
 .nav button.active{color:var(--green)}
 .nav span{font-size:20px}
 .service{padding:14px;margin-bottom:10px}
 .service p{font-size:12px;color:#78837c;margin:6px 0}
-.status{
-display:inline-block;padding:5px 8px;
-border-radius:20px;font-size:10px;font-weight:bold
-}
+.status{display:inline-block;padding:5px 8px;border-radius:20px;font-size:10px;font-weight:bold}
 .check{background:#fff0d5;color:#9b6900}
 .work{background:#e1f0ff;color:#236aab}
 .done{background:#dcf6e6;color:#16834d}
@@ -79,116 +47,55 @@ border-radius:20px;font-size:10px;font-weight:bold
 .empty{text-align:center;padding:20px;color:#78837c;font-size:13px}
 hr{border:0;border-top:1px solid var(--border);margin:15px 0}
 .small{font-size:11px;color:#778078;line-height:1.5}
-
-/* PREVIEW NOTA */
-.modal{
-display:none;position:fixed;inset:0;
-background:rgba(0,0,0,.62);z-index:20;
-align-items:center;justify-content:center;padding:12px
-}
+.cost-edit{background:#f4faf6;border:1px solid #dcebe1;border-radius:10px;padding:10px;margin-top:9px}
+.cost-edit b{font-size:14px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:20;align-items:center;justify-content:center;padding:12px}
 .modal.open{display:flex}
-.modal-box{
-background:#f2f4f2;border-radius:15px;
-width:100%;max-width:430px;max-height:94vh;
-display:flex;flex-direction:column;overflow:hidden
-}
-.modal-head{
-padding:13px 15px;background:white;
-border-bottom:1px solid var(--border);
-display:flex;justify-content:space-between;align-items:center
-}
-.modal-body{
-padding:12px;overflow:auto;
-display:flex;justify-content:center
-}
-.modal-foot{
-padding:12px;background:white;
-border-top:1px solid var(--border);display:flex;gap:8px
-}
+.modal-box{background:#f2f4f2;border-radius:15px;width:100%;max-width:430px;max-height:94vh;display:flex;flex-direction:column;overflow:hidden}
+.modal-head{padding:13px 15px;background:white;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.modal-body{padding:12px;overflow:auto;display:flex;justify-content:center}
+.modal-foot{padding:12px;background:white;border-top:1px solid var(--border);display:flex;gap:8px}
 .modal-foot button{flex:1}
-.paper{
-background:white;color:#000;width:58mm;max-width:100%;
-min-height:80px;padding:2.5mm 2mm;margin:auto;
-font-family:Arial,sans-serif;font-size:9px;
-line-height:1.2;overflow-wrap:anywhere;
-box-shadow:0 2px 12px #0002
-}
-.paper h2{text-align:center;font-size:15px;margin:0 0 1px}
+.paper{background:white;color:#000;width:58mm;max-width:100%;min-height:80px;padding:2.5mm 2mm;margin:auto;font-family:Arial,sans-serif;font-size:9px;line-height:1.2;overflow-wrap:anywhere;box-shadow:0 2px 12px #0002}
+.paper h2{text-align:center;font-size:13px;margin:0 0 1px}
 .paper h3{text-align:center;font-size:10px;margin:4px 0}
 .paper p{margin:2px 0}
 .paper .center{text-align:center}
 .paper .line{border-top:1px dashed #000;margin:4px 0}
 .paper .section{font-weight:bold;margin-top:4px}
-.paper .thanks{
-text-align:center;margin-top:7px;
-font-size:10px;font-weight:bold
-}
-.paper .warning{
-font-size:9px;line-height:1.2;
-font-weight:bold;margin:4px 0
-}
+.paper .thanks{text-align:center;margin-top:7px;font-size:10px;font-weight:bold}
+.paper .warning{font-size:9px;line-height:1.2;font-weight:bold;margin:4px 0}
 .paper .total{font-size:12px;font-weight:bold}
 #receiptPrint{display:none}
-
-/* CETAK THERMAL 58MM */
 @media print{
 @page{size:58mm auto;margin:0}
-html,body{
-width:58mm!important;margin:0!important;
-padding:0!important;background:#fff!important
-}
+html,body{width:58mm!important;margin:0!important;padding:0!important;background:#fff!important}
 body *{visibility:hidden!important}
 #receiptPrint,#receiptPrint *{visibility:visible!important}
-#receiptPrint{
-display:block!important;position:absolute!important;
-left:0!important;top:0!important;
-width:58mm!important;padding:2.5mm 2mm!important;
-background:#fff!important;color:#000!important;
-font-family:Arial,sans-serif!important;
-font-size:9px!important;line-height:1.2!important
-}
-#receiptPrint h2{
-text-align:center;font-size:15px;margin:0 0 1px
-}
-#receiptPrint h3{
-text-align:center;font-size:10px;margin:4px 0
-}
+#receiptPrint{display:block!important;position:absolute!important;left:0!important;top:0!important;width:58mm!important;padding:2.5mm 2mm!important;background:#fff!important;color:#000!important;font-family:Arial,sans-serif!important;font-size:9px!important;line-height:1.2!important}
+#receiptPrint h2{text-align:center;font-size:13px;margin:0 0 1px}
+#receiptPrint h3{text-align:center;font-size:10px;margin:4px 0}
 #receiptPrint p{margin:2px 0}
 #receiptPrint .center{text-align:center}
 #receiptPrint .line{border-top:1px dashed #000;margin:4px 0}
 #receiptPrint .section{font-weight:bold;margin-top:4px}
-#receiptPrint .thanks{
-text-align:center;margin-top:7px;
-font-size:10px;font-weight:bold
-}
-#receiptPrint .warning{
-font-size:9px;line-height:1.2;
-font-weight:bold;margin:4px 0
-}
+#receiptPrint .thanks{text-align:center;margin-top:7px;font-size:10px;font-weight:bold}
+#receiptPrint .warning{font-size:9px;line-height:1.2;font-weight:bold;margin:4px 0}
 #receiptPrint .total{font-size:12px;font-weight:bold}
 }
-
-@media(max-width:360px){
-.actions button{min-width:75px;font-size:10px}
-.container{padding:11px}
-}
+@media(max-width:360px){.actions button{min-width:75px;font-size:10px}.container{padding:11px}}
 </style>
 </head>
-
 <body>
 
 <header>
 <h2>📱 JUNIOR CELL</h2>
-<small>SERVICE CENTER MANAGEMENT</small>
-<p style="font-size:11px;margin-bottom:0">
-Jl. Sumatra Wetan Kali Balung<br>
-WA: 088991638913
-</p>
+<small>SERVICE HANDPHONE</small>
+<p style="font-size:11px;margin-bottom:0">Jl. Sumatra Wetan Kali Balung<br>WA: 088991638913</p>
 </header>
 
 <main class="container">
 
-<!-- DASHBOARD -->
 <section id="dashboard" class="page active">
 <div class="heading">Dashboard Service</div>
 <div class="stats">
@@ -205,77 +112,37 @@ WA: 088991638913
 <div id="recent"></div>
 </section>
 
-<!-- FORM SERVICE -->
 <section id="form" class="page">
 <div class="heading">Penerimaan Service HP</div>
 <div class="card">
-
 <h4>01. Biodata pelanggan</h4>
-<div class="field">
-<label>Nama pelanggan *</label>
-<input id="name" placeholder="Nama lengkap">
-</div>
-<div class="field">
-<label>Nomor WhatsApp *</label>
-<input id="wa" type="tel" placeholder="08xxxxxxxxxx">
-</div>
-<div class="field">
-<label>Alamat</label>
-<textarea id="address"></textarea>
-</div>
-
+<div class="field"><label>Nama pelanggan *</label><input id="name" placeholder="Nama lengkap"></div>
+<div class="field"><label>Nomor WhatsApp *</label><input id="wa" type="tel" placeholder="08xxxxxxxxxx"></div>
+<div class="field"><label>Alamat</label><textarea id="address"></textarea></div>
 <hr>
 <h4>02. Identitas HP</h4>
 <div class="row">
-<div class="field">
-<label>Merek *</label>
-<input id="brand" placeholder="Samsung">
+<div class="field"><label>Merek *</label><input id="brand" placeholder="Samsung"></div>
+<div class="field"><label>Tipe *</label><input id="model" placeholder="A15"></div>
 </div>
-<div class="field">
-<label>Tipe *</label>
-<input id="model" placeholder="A15">
-</div>
-</div>
-<div class="field">
-<label>Warna HP</label>
-<input id="color">
-</div>
-<div class="field">
-<label>Kelengkapan</label>
-<input id="accessories" placeholder="Unit saja / charger">
-</div>
-
+<div class="field"><label>Warna HP</label><input id="color"></div>
+<div class="field"><label>Kelengkapan</label><input id="accessories" placeholder="Unit saja / charger"></div>
 <hr>
 <h4>03. Analisa kerusakan</h4>
 <div class="field">
 <label>Jenis kerusakan *</label>
 <select id="kind">
 <option value="">Pilih kerusakan</option>
-<option>LCD / Touchscreen</option>
-<option>Baterai</option>
-<option>Mesin / Mati total</option>
-<option>IC Charger</option>
-<option>Software</option>
-<option>Sinyal / Jaringan</option>
-<option>Kamera</option>
-<option>Speaker / Mikrofon</option>
-<option>Kena air</option>
-<option>Lainnya</option>
+<option>LCD / Touchscreen</option><option>Baterai</option><option>Mesin / Mati total</option><option>IC Charger</option><option>Software</option><option>Sinyal / Jaringan</option><option>Kamera</option><option>Speaker / Mikrofon</option><option>Kena air</option><option>Lainnya</option>
 </select>
 </div>
+<div class="field"><label>Analisa kerusakan *</label><textarea id="analysis" rows="4"></textarea></div>
+<div class="field"><label>Catatan teknisi</label><textarea id="notes"></textarea></div>
 <div class="field">
-<label>Analisa kerusakan *</label>
-<textarea id="analysis" rows="4"></textarea>
+<label>Estimasi biaya (Rp) - opsional</label>
+<input id="cost" type="number" min="0" placeholder="Kosongkan jika belum diketahui">
+<p class="small">Biaya dapat ditentukan atau diperbarui setelah pengecekan.</p>
 </div>
-<div class="field">
-<label>Catatan teknisi</label>
-<textarea id="notes"></textarea>
-</div>
-<div class="field">
-<label>Estimasi biaya (Rp)</label>
-<input id="cost" type="number" min="0">
-</div>
-
 <hr>
 <h4>04. Garansi service (opsional)</h4>
 <div class="field">
@@ -288,34 +155,24 @@ WA: 088991638913
 </select>
 <p class="small">Masa garansi mulai dihitung saat status service diubah menjadi SELESAI.</p>
 </div>
-
-<p style="background:#eaf5ef;padding:12px;border-radius:8px;font-size:12px">
-Status awal: PENGECEKAN
-</p>
+<p style="background:#eaf5ef;padding:12px;border-radius:8px;font-size:12px">Status awal: PENGECEKAN</p>
 <button class="primary full" onclick="saveService()">SIMPAN SERVICE</button>
 </div>
 </section>
 
-<!-- DATA SERVICE -->
 <section id="services" class="page">
 <div class="heading">Data Service</div>
 <input id="search" placeholder="Cari pelanggan / nomor nota / HP..." oninput="renderServices()">
 <select id="filter" style="margin:10px 0" onchange="renderServices()">
-<option value="">Semua status</option>
-<option>Pengecekan</option>
-<option>Pengerjaan</option>
-<option>Selesai</option>
-<option>Dibatalkan</option>
+<option value="">Semua status</option><option>Pengecekan</option><option>Pengerjaan</option><option>Selesai</option><option>Dibatalkan</option>
 </select>
 <div id="serviceList"></div>
 </section>
 
-<!-- REKAP -->
 <section id="reports" class="page">
 <div class="heading">Rekap Bulanan</div>
 <div class="card">
-<label>Pilih bulan</label>
-<input type="month" id="month" onchange="renderReports()">
+<label>Pilih bulan</label><input type="month" id="month" onchange="renderReports()">
 <div class="stats" style="margin-top:12px">
 <div class="stat">Total<strong id="mTotal">0</strong></div>
 <div class="stat">Pengecekan<strong id="mCheck">0</strong></div>
@@ -327,32 +184,23 @@ Status awal: PENGECEKAN
 <div id="monthList"></div>
 </section>
 
-<!-- PENGATURAN -->
 <section id="settings" class="page">
 <div class="heading">Pengaturan & Backup</div>
 <div class="card">
-<h3>JUNIOR CELL</h3>
-<p>Jl. Sumatra Wetan Kali Balung</p>
-<p>088991638913</p>
+<h3>JUNIOR CELL SERVICE HANDPHONE</h3>
+<p>Jl. Sumatra Wetan Kali Balung</p><p>088991638913</p>
 <button class="primary full" onclick="backup()">BACKUP DATABASE</button>
 <hr>
-<label>Pulihkan data JSON</label>
-<input type="file" id="restoreFile" accept=".json">
+<label>Pulihkan data JSON</label><input type="file" id="restoreFile" accept=".json">
 <button class="secondary full" style="margin-top:10px" onclick="restore()">RESTORE DATABASE</button>
 <hr>
 <b>Pengaturan printer 58mm</b>
-<p class="small">
-Pasangkan printer Bluetooth melalui pengaturan Android.
-Saat cetak, pilih printer 58mm pada dialog cetak Android
-atau gunakan aplikasi cetak Bluetooth yang mendukung browser.
-Pastikan ukuran kertas 58mm dan margin minimum.
-</p>
+<p class="small">Pasangkan printer Bluetooth melalui pengaturan Android. Saat cetak, pilih printer 58mm pada dialog cetak Android atau gunakan aplikasi cetak Bluetooth yang mendukung browser. Pastikan ukuran kertas 58mm dan margin minimum.</p>
 </div>
 </section>
 
 </main>
 
-<!-- NAVIGASI -->
 <nav class="nav">
 <button class="active" onclick="show('dashboard',this)"><span>🏠</span>Home</button>
 <button onclick="show('form',this)"><span>➕</span>Service</button>
@@ -361,23 +209,16 @@ Pastikan ukuran kertas 58mm dan margin minimum.
 <button onclick="show('settings',this)"><span>⚙️</span>Pengaturan</button>
 </nav>
 
-<!-- MODAL PREVIEW -->
 <div id="previewModal" class="modal" role="dialog" aria-modal="true">
 <div class="modal-box">
-<div class="modal-head">
-<b id="previewTitle">Preview Nota</b>
-<button class="muted" onclick="closePreview()">✕</button>
-</div>
-<div class="modal-body">
-<div id="previewPaper" class="paper"></div>
-</div>
+<div class="modal-head"><b id="previewTitle">Preview Nota</b><button class="muted" onclick="closePreview()">✕</button></div>
+<div class="modal-body"><div id="previewPaper" class="paper"></div></div>
 <div class="modal-foot">
 <button class="muted" onclick="closePreview()">KEMBALI</button>
 <button class="primary" onclick="confirmPrint()">PRINT 58MM</button>
 </div>
 </div>
 </div>
-
 <div id="receiptPrint"></div>
 
 <script>
@@ -393,186 +234,118 @@ services=Array.isArray(raw)?raw:[];
 }catch(e){services=[]}
 
 const $=id=>document.getElementById(id);
-
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
-
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=n=>"Rp"+Number(n||0).toLocaleString("id-ID");
+const costText=r=>(r.cost===null||r.cost===undefined||r.cost==="")?"Belum ditentukan":money(r.cost);
+const dateText=d=>{const x=new Date(d);return isNaN(x)?"-":x.toLocaleString("id-ID")};
 
-const dateText=d=>{
-const x=new Date(d);
-return isNaN(x)?"-":x.toLocaleString("id-ID");
-};
-
-/* TANGGAL GARANSI */
 function warrantyEnd(r){
-if(!r.warrantyDays)return null;
-if(!r.finishedAt)return null;
-
+if(!r.warrantyDays||!r.finishedAt)return null;
 const d=new Date(r.finishedAt);
 d.setDate(d.getDate()+Number(r.warrantyDays));
 return d;
 }
-
 function dateOnly(d){
 if(!d)return "-";
-return new Date(d).toLocaleDateString("id-ID",{
-day:"2-digit",month:"2-digit",year:"numeric"
-});
+return new Date(d).toLocaleDateString("id-ID",{day:"2-digit",month:"2-digit",year:"numeric"});
 }
-
 function save(){
-try{
-localStorage.setItem(DB,JSON.stringify(services));
-return true;
-}catch(e){
-alert("Gagal menyimpan. Penyimpanan penuh? Segera backup database.");
-return false;
+try{localStorage.setItem(DB,JSON.stringify(services));return true}
+catch(e){alert("Gagal menyimpan. Penyimpanan penuh? Segera backup database.");return false}
 }
-}
-
 function show(id,btn){
 document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
 $(id).classList.add("active");
-
 document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
-
-if(btn){
-btn.classList.add("active");
-}else{
-const b=[...document.querySelectorAll(".nav button")]
-.find(x=>x.getAttribute("onclick")?.includes("'"+id+"'"));
+if(btn)btn.classList.add("active");
+else{
+const b=[...document.querySelectorAll(".nav button")].find(x=>x.getAttribute("onclick")?.includes("'"+id+"'"));
 if(b)b.classList.add("active");
 }
-renderAll();
-window.scrollTo(0,0);
+renderAll();window.scrollTo(0,0);
 }
-
 function badge(s){
-const cls=s==="Selesai"?"done":
-s==="Pengerjaan"?"work":
-s==="Dibatalkan"?"cancelled":"check";
-
-return '<span class="status '+cls+'">'+
-esc(String(s||"Pengecekan").toUpperCase())+'</span>';
+const cls=s==="Selesai"?"done":s==="Pengerjaan"?"work":s==="Dibatalkan"?"cancelled":"check";
+return '<span class="status '+cls+'">'+esc(String(s||"Pengecekan").toUpperCase())+'</span>';
 }
 
 /* SIMPAN SERVICE */
 function saveService(){
 const v=id=>$(id).value.trim();
-
-if(!v("name")||!v("wa")||!v("brand")||
-!v("model")||!v("kind")||!v("analysis")){
-alert("Lengkapi data wajib!");
-return;
+if(!v("name")||!v("wa")||!v("brand")||!v("model")||!v("kind")||!v("analysis")){
+alert("Lengkapi data wajib!");return;
 }
-
-const now=new Date();
-const stamp=Date.now();
-
+const now=new Date(),stamp=Date.now();
 const r={
 id:String(stamp),
-code:"JC-"+now.getFullYear()+
-String(now.getMonth()+1).padStart(2,"0")+
-String(now.getDate()).padStart(2,"0")+
-"-"+String(stamp).slice(-5),
-
-name:v("name"),
-wa:v("wa"),
-address:v("address"),
-brand:v("brand"),
-model:v("model"),
-color:v("color"),
-accessories:v("accessories"),
-kind:v("kind"),
-analysis:v("analysis"),
-notes:v("notes"),
-cost:Number(v("cost"))||0,
-
+code:"JC-"+now.getFullYear()+String(now.getMonth()+1).padStart(2,"0")+String(now.getDate()).padStart(2,"0")+"-"+String(stamp).slice(-5),
+name:v("name"),wa:v("wa"),address:v("address"),
+brand:v("brand"),model:v("model"),color:v("color"),
+accessories:v("accessories"),kind:v("kind"),
+analysis:v("analysis"),notes:v("notes"),
+cost:v("cost")===""?null:Number(v("cost")),
 warrantyDays:v("warrantyDays")?Number(v("warrantyDays")):0,
-status:"Pengecekan",
-date:now.toISOString(),
-history:[{status:"Pengecekan",date:now.toISOString()}],
-picked:false
+status:"Pengecekan",date:now.toISOString(),
+history:[{status:"Pengecekan",date:now.toISOString()}],picked:false
 };
-
 services.unshift(r);
-
-if(!save()){
-services.shift();
-return;
-}
-
-[
-"name","wa","address","brand","model","color",
-"accessories","kind","analysis","notes","cost"
-].forEach(id=>$(id).value="");
-
+if(!save()){services.shift();return}
+["name","wa","address","brand","model","color","accessories","kind","analysis","notes","cost"].forEach(id=>$(id).value="");
 $("warrantyDays").value="";
-
 alert("Service berhasil disimpan. Nomor: "+r.code);
 show("services");
+}
+
+/* EDIT BIAYA SERVICE SELESAI */
+function editCost(id){
+const r=services.find(x=>x.id===id);
+if(!r)return;
+if(r.status!=="Selesai"){
+alert("Biaya final hanya dapat diedit setelah status Selesai.");return;
+}
+const current=(r.cost===null||r.cost===undefined)?"":r.cost;
+const input=prompt("Masukkan biaya final service (angka saja):",current);
+if(input===null)return;
+const value=input.trim();
+if(value===""||!Number.isFinite(Number(value))||Number(value)<0){
+alert("Masukkan nominal biaya yang valid.");return;
+}
+const oldCost=r.cost;
+r.cost=Number(value);
+if(!save()){r.cost=oldCost;return}
+renderAll();
+alert("Biaya berhasil diperbarui menjadi "+money(r.cost)+". Nota akan menggunakan biaya terbaru.");
 }
 
 /* UPDATE STATUS */
 function updateStatus(id,s){
 const r=services.find(x=>x.id===id);
 if(!r)return;
-
-if(r.status==="Dibatalkan"){
-alert("Service yang dibatalkan tidak dapat diubah statusnya.");
-renderServices();
-return;
-}
-
-const oldStatus=r.status;
-const oldHistory=Array.isArray(r.history)?r.history.slice():[];
+if(r.status==="Dibatalkan"){alert("Service yang dibatalkan tidak dapat diubah statusnya.");renderServices();return}
+const oldStatus=r.status,oldHistory=Array.isArray(r.history)?r.history.slice():[];
 const oldFinished=r.finishedAt;
-
 r.status=s;
 r.history=oldHistory.concat([{status:s,date:new Date().toISOString()}]);
-
-if(s==="Selesai"&&oldStatus!=="Selesai"){
-r.finishedAt=new Date().toISOString();
-}
-
-if(s!=="Selesai"&&oldStatus==="Selesai"){
-delete r.finishedAt;
-}
-
+if(s==="Selesai"&&oldStatus!=="Selesai")r.finishedAt=new Date().toISOString();
+if(s!=="Selesai"&&oldStatus==="Selesai")delete r.finishedAt;
 if(!save()){
-r.status=oldStatus;
-r.history=oldHistory;
-if(oldFinished)r.finishedAt=oldFinished;
-else delete r.finishedAt;
+r.status=oldStatus;r.history=oldHistory;
+if(oldFinished)r.finishedAt=oldFinished;else delete r.finishedAt;
 return;
 }
-
 renderAll();
 }
 
 /* BATALKAN SERVICE */
 function cancelService(id){
-const r=services.find(x=>x.id===id);
-if(!r)return;
-
-if(!confirm("Batalkan service "+r.code+
-"? Data tetap tersimpan dan status menjadi DIBATALKAN."))return;
-
-const old=r.status;
-const oldHistory=Array.isArray(r.history)?r.history.slice():[];
-const oldCancelled=r.cancelledAt;
-
-r.status="Dibatalkan";
-r.cancelledAt=new Date().toISOString();
+const r=services.find(x=>x.id===id);if(!r)return;
+if(!confirm("Batalkan service "+r.code+"? Data tetap tersimpan dan status menjadi DIBATALKAN."))return;
+const old=r.status,oldHistory=Array.isArray(r.history)?r.history.slice():[],oldCancelled=r.cancelledAt;
+r.status="Dibatalkan";r.cancelledAt=new Date().toISOString();
 r.history=oldHistory.concat([{status:"Dibatalkan",date:r.cancelledAt}]);
-
 if(!save()){
-r.status=old;
-r.history=oldHistory;
-if(oldCancelled)r.cancelledAt=oldCancelled;
-else delete r.cancelledAt;
+r.status=old;r.history=oldHistory;
+if(oldCancelled)r.cancelledAt=oldCancelled;else delete r.cancelledAt;
 return;
 }
 renderAll();
@@ -580,36 +353,20 @@ renderAll();
 
 /* HAPUS DATA */
 function deleteService(id){
-const i=services.findIndex(x=>x.id===id);
-if(i<0)return;
-
+const i=services.findIndex(x=>x.id===id);if(i<0)return;
 const r=services[i];
-if(!confirm("HAPUS PERMANEN data "+r.code+
-" atas nama "+r.name+
-"? Data yang dihapus tidak bisa dikembalikan kecuali ada backup."))return;
-
+if(!confirm("HAPUS PERMANEN data "+r.code+" atas nama "+r.name+"? Data yang dihapus tidak bisa dikembalikan kecuali ada backup."))return;
 const removed=services.splice(i,1)[0];
-if(!save()){
-services.splice(i,0,removed);
-return;
-}
+if(!save()){services.splice(i,0,removed);return}
 renderAll();
 }
 
 /* DAFTAR SERVICE */
 function renderServices(){
 if(!$("serviceList"))return;
-
-const q=($("search").value||"").toLowerCase();
-const f=$("filter").value;
-
-const list=services.filter(r=>
-[r.code,r.name,r.wa,r.brand,r.model,r.kind].join(" ").toLowerCase().includes(q)&&
-(!f||r.status===f)
-);
-
-$("serviceList").innerHTML=list.length?
-list.map(r=>`
+const q=($("search").value||"").toLowerCase(),f=$("filter").value;
+const list=services.filter(r=>[r.code,r.name,r.wa,r.brand,r.model,r.kind].join(" ").toLowerCase().includes(q)&&(!f||r.status===f));
+$("serviceList").innerHTML=list.length?list.map(r=>`
 <div class="service">
 <b>${esc(r.name)}</b> ${badge(r.status)}
 <p>${esc(r.code)} · ${esc(r.brand)} ${esc(r.model)}</p>
@@ -617,176 +374,99 @@ list.map(r=>`
 <p>Kerusakan: ${esc(r.kind)}</p>
 <p>Masuk: ${dateText(r.date)}</p>
 ${r.warrantyDays?`<p>Garansi: ${r.warrantyDays} hari</p>`:""}
-
+${r.status==="Selesai"?`
+<div class="cost-edit">
+<div>BIAYA FINAL: <b>${costText(r)}</b></div>
+<button class="secondary full" style="margin-top:8px" onclick="editCost('${esc(r.id)}')">✏️ EDIT BIAYA</button>
+</div>`:""}
 <label>Ubah status</label>
-<select ${r.status==="Dibatalkan"?"disabled":""}
-onchange="updateStatus('${esc(r.id)}',this.value)">
-${["Pengecekan","Pengerjaan","Selesai","Dibatalkan"].map(s=>`
-<option value="${s}" ${s===r.status?"selected":""}>${s}</option>
-`).join("")}
+<select ${r.status==="Dibatalkan"?"disabled":""} onchange="updateStatus('${esc(r.id)}',this.value)">
+${["Pengecekan","Pengerjaan","Selesai","Dibatalkan"].map(s=>`<option value="${s}" ${s===r.status?"selected":""}>${s}</option>`).join("")}
 </select>
-
 <div class="actions">
 <button class="secondary" onclick="detail('${esc(r.id)}')">DETAIL</button>
 <button class="primary" onclick="openPreview('${esc(r.id)}','service')">PREVIEW NOTA</button>
-${r.status==="Selesai"&&!r.picked?`
-<button class="primary" onclick="openPreview('${esc(r.id)}','pickup')">PREVIEW AMBIL</button>`:""}
-${r.status!=="Dibatalkan"?`
-<button class="danger" onclick="cancelService('${esc(r.id)}')">BATALKAN</button>`:""}
+${r.status==="Selesai"&&!r.picked?`<button class="primary" onclick="openPreview('${esc(r.id)}','pickup')">PREVIEW AMBIL</button>`:""}
+${r.status!=="Dibatalkan"?`<button class="danger" onclick="cancelService('${esc(r.id)}')">BATALKAN</button>`:""}
 <button class="danger" onclick="deleteService('${esc(r.id)}')">HAPUS</button>
 </div>
 ${r.picked?'<p>✓ UNIT SUDAH DIAMBIL</p>':""}
-</div>
-`).join(""):'<div class="empty">Belum ada data service.</div>';
+</div>`).join(""):'<div class="empty">Belum ada data service.</div>';
 }
 
 /* DETAIL */
 function detail(id){
-const r=services.find(x=>x.id===id);
-if(!r)return;
-
-alert(
-"No: "+r.code+
-"\nNama: "+r.name+
-"\nWA: "+r.wa+
-"\nAlamat: "+(r.address||"-")+
-"\nHP: "+r.brand+" "+r.model+
-"\nKerusakan: "+r.kind+
-"\nAnalisa: "+r.analysis+
-"\nStatus: "+r.status+
-"\nBiaya: "+money(r.cost)+
-"\nGaransi: "+(r.warrantyDays?r.warrantyDays+" hari":"Tidak ada")+
-(r.warrantyDays&&r.finishedAt?"\nGaransi berakhir: "+dateOnly(warrantyEnd(r)):"")
-);
+const r=services.find(x=>x.id===id);if(!r)return;
+alert("No: "+r.code+"\nNama: "+r.name+"\nWA: "+r.wa+"\nAlamat: "+(r.address||"-")+"\nHP: "+r.brand+" "+r.model+"\nKerusakan: "+r.kind+"\nAnalisa: "+r.analysis+"\nStatus: "+r.status+"\nBiaya: "+costText(r)+"\nGaransi: "+(r.warrantyDays?r.warrantyDays+" hari":"Tidak ada")+(r.warrantyDays&&r.finishedAt?"\nGaransi berakhir: "+dateOnly(warrantyEnd(r)):""));
 }
 
-/* FORMAT NOTA */
+/* NOTA */
 function buildReceipt(r,type){
-const pickup=type==="pickup";
-const isDone=r.status==="Selesai";
-const hasWarranty=Number(r.warrantyDays)>0;
-const end=warrantyEnd(r);
-
+const pickup=type==="pickup",isDone=r.status==="Selesai",hasWarranty=Number(r.warrantyDays)>0,end=warrantyEnd(r);
 return `
 <h2>JUNIOR CELL</h2>
-<p class="center"><b>SERVICE CENTER</b></p>
+<p class="center"><b>SERVICE HANDPHONE</b></p>
 <p class="center">Jl. Sumatra Wetan Kali Balung</p>
 <p class="center">WA: 088991638913</p>
 <div class="line"></div>
-
 <h3>${pickup?"BUKTI PENGAMBILAN":"BUKTI PENERIMAAN SERVICE"}</h3>
 <p>No: <b>${esc(r.code)}</b></p>
 <p>Tanggal: ${esc(dateText(r.date))}</p>
 <div class="line"></div>
-
 <p class="section">PELANGGAN</p>
 <p>Nama: ${esc(r.name)}</p>
 <p>WA: ${esc(r.wa)}</p>
 ${r.address?`<p>Alamat: ${esc(r.address)}</p>`:""}
-
 <div class="line"></div>
 <p class="section">IDENTITAS HP</p>
 <p>${esc(r.brand)} ${esc(r.model)}</p>
 ${r.color?`<p>Warna: ${esc(r.color)}</p>`:""}
 <p>Kelengkapan: ${esc(r.accessories||"-")}</p>
-
 <div class="line"></div>
 <p class="section">KERUSAKAN</p>
 <p>${esc(r.kind)}</p>
 <p>${esc(r.analysis)}</p>
 ${r.notes?`<p>Catatan: ${esc(r.notes)}</p>`:""}
-
 <div class="line"></div>
 <p><b>STATUS: ${esc(r.status.toUpperCase())}</b></p>
-
 ${isDone?`
-<p class="total">TOTAL BIAYA: ${money(r.cost)}</p>
-${hasWarranty?`
-<p><b>GARANSI: ${r.warrantyDays} HARI</b></p>
-<p>Berlaku s/d: <b>${dateOnly(end)}</b></p>
-`:`<p>Garansi: Tidak diberikan</p>`}
-`:`<p>Estimasi biaya: <b>${money(r.cost)}</b></p>`}
-
+<p class="total">TOTAL BIAYA: ${costText(r)}</p>
+${hasWarranty?`<p><b>GARANSI: ${r.warrantyDays} HARI</b></p><p>Berlaku s/d: <b>${dateOnly(end)}</b></p>`:`<p>Garansi: Tidak diberikan</p>`}
+`:`<p>Estimasi biaya: <b>${costText(r)}</b></p>`}
 ${pickup?'<p><b>Unit telah diserahkan kepada pelanggan.</b></p>':""}
-
 <div class="line"></div>
-
 ${!isDone?`
 <p class="center"><b>PERHATIAN!</b></p>
-<p class="warning">
-Harap nota disimpan dan jangan sampai hilang.
-Wajib dibawa saat pengambilan unit atau klaim garansi.
-Nota hilang, garansi hangus dan unit tidak diberikan.
-</p>
+<p class="warning">Harap nota disimpan dan jangan sampai hilang. Wajib dibawa saat pengambilan unit atau klaim garansi. Nota hilang, garansi hangus dan unit tidak diberikan.</p>
 `:`
 <p class="center"><b>PERHATIAN GARANSI!</b></p>
-<p class="warning">
-Nota jangan sampai hilang selama masa garansi aktif.
-Nota hilang, garansi tidak berlaku.
-</p>
+<p class="warning">Nota jangan sampai hilang selama masa garansi aktif. Nota hilang, garansi tidak berlaku.</p>
 `}
-
 <div class="line"></div>
-<p class="thanks">TERIMA KASIH</p>
-`;
+<p class="thanks">TERIMA KASIH</p>`;
 }
 
-/* PREVIEW SEBELUM CETAK */
+/* PREVIEW */
 function openPreview(id,type){
-const r=services.find(x=>x.id===id);
-if(!r)return;
-
-if(type==="pickup"&&r.status!=="Selesai"){
-alert("Service belum selesai!");
-return;
-}
-if(type==="pickup"&&r.picked){
-alert("Unit ini sudah tercatat diambil.");
-return;
-}
-
+const r=services.find(x=>x.id===id);if(!r)return;
+if(type==="pickup"&&r.status!=="Selesai"){alert("Service belum selesai!");return}
+if(type==="pickup"&&r.picked){alert("Unit ini sudah tercatat diambil.");return}
 pendingPrint={id:id,type:type};
-
-$("previewTitle").textContent=
-type==="pickup"?"Preview Bukti Pengambilan":"Preview Nota Service";
-
+$("previewTitle").textContent=type==="pickup"?"Preview Bukti Pengambilan":"Preview Nota Service";
 $("previewPaper").innerHTML=buildReceipt(r,type);
 $("previewModal").classList.add("open");
 }
-
-/* BATAL PREVIEW */
-function closePreview(){
-pendingPrint=null;
-$("previewModal").classList.remove("open");
-}
-
-/* PRINT */
+function closePreview(){pendingPrint=null;$("previewModal").classList.remove("open")}
 function confirmPrint(){
 if(!pendingPrint)return;
-
-const job={...pendingPrint};
-const r=services.find(x=>x.id===job.id);
-
-if(!r){
-closePreview();
-return;
-}
-
-if(job.type==="pickup"&&(r.status!=="Selesai"||r.picked)){
-alert("Status pengambilan sudah berubah. Periksa kembali data service.");
-closePreview();
-return;
-}
-
+const job={...pendingPrint},r=services.find(x=>x.id===job.id);
+if(!r){closePreview();return}
+if(job.type==="pickup"&&(r.status!=="Selesai"||r.picked)){alert("Status pengambilan sudah berubah. Periksa kembali data service.");closePreview();return}
 $("receiptPrint").innerHTML=buildReceipt(r,job.type);
 closePreview();
-
 setTimeout(()=>window.print(),180);
 }
-
-window.addEventListener("afterprint",()=>{
-$("receiptPrint").innerHTML="";
-});
+window.addEventListener("afterprint",()=>{$("receiptPrint").innerHTML=""});
 
 /* DASHBOARD */
 function renderDashboard(){
@@ -794,128 +474,51 @@ $("total").textContent=services.length;
 $("checking").textContent=services.filter(r=>r.status==="Pengecekan").length;
 $("working").textContent=services.filter(r=>r.status==="Pengerjaan").length;
 $("finished").textContent=services.filter(r=>r.status==="Selesai").length;
-
-$("recent").innerHTML=services.slice(0,4).map(r=>`
-<div class="service">
-<b>${esc(r.name)}</b>
-<p>${esc(r.brand)} ${esc(r.model)} · ${esc(r.code)}</p>
-${badge(r.status)}
-</div>
-`).join("")||'<div class="empty">Belum ada service.</div>';
+$("recent").innerHTML=services.slice(0,4).map(r=>`<div class="service"><b>${esc(r.name)}</b><p>${esc(r.brand)} ${esc(r.model)} · ${esc(r.code)}</p>${badge(r.status)}</div>`).join("")||'<div class="empty">Belum ada service.</div>';
 }
 
-/* REKAP BULANAN */
+/* REKAP */
 function renderReports(){
-const m=$("month").value;
-if(!m)return;
-
+const m=$("month").value;if(!m)return;
 const a=services.filter(r=>String(r.date||"").slice(0,7)===m);
-
 $("mTotal").textContent=a.length;
 $("mCheck").textContent=a.filter(r=>r.status==="Pengecekan").length;
 $("mWork").textContent=a.filter(r=>r.status==="Pengerjaan").length;
 $("mDone").textContent=a.filter(r=>r.status==="Selesai").length;
-
-$("monthList").innerHTML=a.map(r=>`
-<div class="service">
-<b>${esc(r.code)} · ${esc(r.name)}</b>
-<p>${esc(r.brand)} ${esc(r.model)}</p>
-${badge(r.status)}
-</div>
-`).join("")||'<div class="empty">Belum ada data.</div>';
+$("monthList").innerHTML=a.map(r=>`<div class="service"><b>${esc(r.code)} · ${esc(r.name)}</b><p>${esc(r.brand)} ${esc(r.model)}</p>${badge(r.status)}${r.status==="Selesai"?`<p>Biaya: ${costText(r)}</p>`:""}</div>`).join("")||'<div class="empty">Belum ada data.</div>';
 }
 
 /* EXPORT CSV */
 function exportCSV(){
-const m=$("month").value;
-if(!m)return alert("Pilih bulan dahulu.");
-
+const m=$("month").value;if(!m)return alert("Pilih bulan dahulu.");
 const a=services.filter(r=>String(r.date||"").slice(0,7)===m);
-
-const rows=[
-["Nomor","Tanggal","Nama","WA","Alamat","Merek","Tipe","Kerusakan","Analisa","Status","Biaya","Garansi Hari","Tanggal Selesai","Diambil"],
-...a.map(r=>[
-r.code,r.date,r.name,r.wa,r.address,
-r.brand,r.model,r.kind,r.analysis,r.status,
-r.cost,r.warrantyDays||"",r.finishedAt||"",r.picked?"Ya":"Tidak"
-])
-];
-
-const csv="\ufeff"+rows.map(row=>
-row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")
-).join("\r\n");
-
+const rows=[["Nomor","Tanggal","Nama","WA","Alamat","Merek","Tipe","Kerusakan","Analisa","Status","Biaya","Garansi Hari","Tanggal Selesai","Diambil"],...a.map(r=>[r.code,r.date,r.name,r.wa,r.address,r.brand,r.model,r.kind,r.analysis,r.status,r.cost??"",r.warrantyDays||"",r.finishedAt||"",r.picked?"Ya":"Tidak"])];
+const csv="\ufeff"+rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
 downloadBlob(csv,"Rekap-Junior-Cell-"+m+".csv","text/csv;charset=utf-8");
 }
-
-/* DOWNLOAD FILE */
 function downloadBlob(data,name,type){
 const url=URL.createObjectURL(new Blob([data],{type}));
-const a=document.createElement("a");
-a.href=url;
-a.download=name;
-document.body.appendChild(a);
-a.click();
-a.remove();
+const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
 setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-
-/* BACKUP */
-function backup(){
-downloadBlob(
-JSON.stringify(services,null,2),
-"Backup-Junior-Cell.json",
-"application/json"
-);
-}
-
-/* RESTORE */
+function backup(){downloadBlob(JSON.stringify(services,null,2),"Backup-Junior-Cell.json","application/json")}
 function restore(){
-const f=$("restoreFile").files[0];
-if(!f)return alert("Pilih file JSON dahulu");
-
+const f=$("restoreFile").files[0];if(!f)return alert("Pilih file JSON dahulu");
 const reader=new FileReader();
 reader.onload=()=>{
 try{
 const data=JSON.parse(reader.result);
-
-if(!Array.isArray(data)||
-data.some(r=>!r.id||!r.code||!r.name||!r.date)){
-throw Error();
-}
-
+if(!Array.isArray(data)||data.some(r=>!r.id||!r.code||!r.name||!r.date))throw Error();
 if(!confirm("Ganti seluruh database sekarang?"))return;
-
-const old=services;
-services=data;
-
-if(save()){
-renderAll();
-alert("Backup berhasil dipulihkan");
-}else{
-services=old;
-}
-}catch(e){
-alert("File backup tidak valid");
-}
+const old=services;services=data;
+if(save()){renderAll();alert("Backup berhasil dipulihkan")}else services=old;
+}catch(e){alert("File backup tidak valid")}
 };
 reader.readAsText(f);
 }
-
-/* REFRESH SEMUA */
-function renderAll(){
-renderDashboard();
-renderServices();
-renderReports();
-}
-
-/* INIT */
-$("month").value=
-new Date().getFullYear()+"-"+
-String(new Date().getMonth()+1).padStart(2,"0");
-
+function renderAll(){renderDashboard();renderServices();renderReports()}
+$("month").value=new Date().getFullYear()+"-"+String(new Date().getMonth()+1).padStart(2,"0");
 renderAll();
 </script>
-
 </body>
 </html>
