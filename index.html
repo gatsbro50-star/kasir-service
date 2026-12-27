@@ -2,16 +2,15 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#102d26">
 <title>JUNIOR CELL SERVICE HANDPHONE</title>
 <style>
-:root{--green:#147653;--dark:#102d26;--bg:#f3f6f4;--border:#e3eae5;--red:#c0392b}
+:root{--green:#147653;--dark:#102d26;--bg:#f3f6f4;--border:#e3eae5}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:#1d2923;padding-bottom:82px}
 header{background:linear-gradient(135deg,#102d26,#176344);color:white;padding:22px 17px;border-radius:0 0 24px 24px}
-header h2{margin:0}
-header small{color:#c4dfd1}
+header h2{margin:0}header small{color:#c4dfd1}
 .container{padding:15px;max-width:650px;margin:auto}
 .page{display:none}.page.active{display:block}
 .card,.stat,.service{background:white;border:1px solid var(--border);border-radius:14px}
@@ -23,18 +22,14 @@ label{font-size:12px;font-weight:bold;display:block;margin-bottom:6px}
 input,select,textarea{width:100%;padding:12px;border:1px solid var(--border);border-radius:9px;background:#fbfcfb;color:#222;font:inherit}
 button{border:0;border-radius:10px;padding:12px;font-weight:bold;cursor:pointer}
 button:disabled{opacity:.5;cursor:not-allowed}
-.primary{background:var(--green);color:white}
-.secondary{background:#eaf5ef;color:var(--green)}
-.danger{background:#fff0ee;color:#b52d20}
-.muted{background:#eef1ef;color:#4c5951}
-.full{width:100%}
-.heading{font-size:19px;font-weight:bold;margin:10px 0 15px}
+.primary{background:var(--green);color:white}.secondary{background:#eaf5ef;color:var(--green)}
+.danger{background:#fff0ee;color:#b52d20}.muted{background:#eef1ef;color:#4c5951}
+.full{width:100%}.heading{font-size:19px;font-weight:bold;margin:10px 0 15px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:9px 2px;z-index:5}
 .nav button{background:white;color:#778078;font-size:10px;padding:5px;display:grid;gap:5px}
 .nav button.active{color:var(--green)}.nav span{font-size:20px}
-.service{padding:14px;margin-bottom:10px}
-.service p{font-size:12px;color:#78837c;margin:6px 0}
+.service{padding:14px;margin-bottom:10px}.service p{font-size:12px;color:#78837c;margin:6px 0}
 .status{display:inline-block;padding:5px 8px;border-radius:20px;font-size:10px;font-weight:bold}
 .check{background:#fff0d5;color:#9b6900}.work{background:#e1f0ff;color:#236aab}
 .done{background:#dcf6e6;color:#16834d}.cancelled{background:#ffe5e2;color:#b52d20}
@@ -44,10 +39,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
 hr{border:0;border-top:1px solid var(--border);margin:15px 0}
 .small{font-size:11px;color:#778078;line-height:1.5}
 .cost-edit{background:#f4faf6;border:1px solid #dcebe1;border-radius:10px;padding:10px;margin-top:9px}
-.cost-edit b{font-size:14px}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:20;align-items:center;justify-content:center;padding:12px}
-.modal.open{display:flex}
-.modal-box{background:#f2f4f2;border-radius:15px;width:100%;max-width:430px;max-height:94vh;display:flex;flex-direction:column;overflow:hidden}
+.modal{display:none;position:fixed;inset:0;background:#0009;z-index:20;align-items:center;justify-content:center;padding:12px}
+.modal.open{display:flex}.modal-box{background:#f2f4f2;border-radius:15px;width:100%;max-width:430px;max-height:94vh;display:flex;flex-direction:column;overflow:hidden}
 .modal-head{padding:13px 15px;background:white;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
 .modal-body{padding:12px;overflow:auto;display:flex;justify-content:center}
 .modal-foot{padding:12px;background:white;border-top:1px solid var(--border);display:flex;gap:8px}
@@ -61,35 +54,18 @@ hr{border:0;border-top:1px solid var(--border);margin:15px 0}
 .paper .thanks{text-align:center;margin-top:7px;font-size:10px;font-weight:bold}
 .paper .warning{font-size:9px;line-height:1.2;font-weight:bold;margin:4px 0}
 .paper .total{font-size:12px;font-weight:bold}
-#receiptPrint{display:none}
 .printer-status{display:flex;align-items:center;gap:9px;padding:12px;background:#f3f7f4;border:1px solid var(--border);border-radius:10px;margin:12px 0}
 .printer-dot{width:11px;height:11px;border-radius:50%;background:#aaa;flex-shrink:0}
 .printer-dot.connected{background:#16a05d;box-shadow:0 0 0 4px #16a05d22}
 .printer-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 #bleLog{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f8f6;padding:10px;border-radius:8px;font-size:10px;max-height:180px;overflow:auto}
-.info-box{padding:11px;background:#fff8e7;border:1px solid #f0dfb4;border-radius:9px;font-size:11px;line-height:1.5;margin:10px 0}
-.good-box{padding:11px;background:#eaf5ef;border:1px solid #d4e8da;border-radius:9px;font-size:11px;line-height:1.5;margin:10px 0}
-@media print{
-@page{size:58mm auto;margin:0}
-html,body{width:58mm!important;margin:0!important;padding:0!important;background:#fff!important}
-body *{visibility:hidden!important}
-#receiptPrint,#receiptPrint *{visibility:visible!important}
-#receiptPrint{display:block!important;position:absolute!important;left:0!important;top:0!important;width:58mm!important;padding:2.5mm 2mm!important;background:#fff!important;color:#000!important;font-family:Arial,sans-serif!important;font-size:9px!important;line-height:1.2!important}
-#receiptPrint h2{text-align:center;font-size:13px;margin:0 0 1px}
-#receiptPrint h3{text-align:center;font-size:10px;margin:4px 0}
-#receiptPrint p{margin:2px 0}
-#receiptPrint .center{text-align:center}
-#receiptPrint .line{border-top:1px dashed #000;margin:4px 0}
-#receiptPrint .section{font-weight:bold;margin-top:4px}
-#receiptPrint .thanks{text-align:center;margin-top:7px;font-size:10px;font-weight:bold}
-#receiptPrint .warning{font-size:9px;line-height:1.2;font-weight:bold;margin:4px 0}
-#receiptPrint .total{font-size:12px;font-weight:bold}
-}
+.info-box,.good-box{padding:11px;border-radius:9px;font-size:11px;line-height:1.5;margin:10px 0}
+.info-box{background:#fff8e7;border:1px solid #f0dfb4}
+.good-box{background:#eaf5ef;border:1px solid #d4e8da}
 @media(max-width:360px){.actions button{min-width:75px;font-size:10px}.container{padding:11px}}
 </style>
 </head>
 <body>
-
 <header>
 <h2>📱 JUNIOR CELL</h2>
 <small>SERVICE HANDPHONE</small>
@@ -97,7 +73,6 @@ body *{visibility:hidden!important}
 </header>
 
 <main class="container">
-
 <section id="dashboard" class="page active">
 <div class="heading">Dashboard Service</div>
 <div class="stats">
@@ -106,10 +81,7 @@ body *{visibility:hidden!important}
 <div class="stat">Pengerjaan<strong id="working">0</strong></div>
 <div class="stat">Selesai<strong id="finished">0</strong></div>
 </div>
-<div class="card" style="margin-top:15px">
-<h3>Selamat datang!</h3>
-<button class="primary full" onclick="show('form')">+ SERVICE BARU</button>
-</div>
+<div class="card" style="margin-top:15px"><h3>Selamat datang!</h3><button class="primary full" onclick="show('form')">+ SERVICE BARU</button></div>
 <h3>Service terbaru</h3><div id="recent"></div>
 </section>
 
@@ -120,36 +92,27 @@ body *{visibility:hidden!important}
 <div class="field"><label>Nama pelanggan *</label><input id="name" placeholder="Nama lengkap"></div>
 <div class="field"><label>Nomor WhatsApp *</label><input id="wa" type="tel" placeholder="08xxxxxxxxxx"></div>
 <div class="field"><label>Alamat</label><textarea id="address"></textarea></div>
-<hr>
-<h4>02. Identitas HP</h4>
+<hr><h4>02. Identitas HP</h4>
 <div class="row">
 <div class="field"><label>Merek *</label><input id="brand" placeholder="Samsung"></div>
 <div class="field"><label>Tipe *</label><input id="model" placeholder="A15"></div>
 </div>
 <div class="field"><label>Warna HP</label><input id="color"></div>
 <div class="field"><label>Kelengkapan</label><input id="accessories" placeholder="Unit saja / charger"></div>
-<hr>
-<h4>03. Analisa kerusakan</h4>
-<div class="field">
-<label>Jenis kerusakan *</label>
+<hr><h4>03. Analisa kerusakan</h4>
+<div class="field"><label>Jenis kerusakan *</label>
 <select id="kind">
 <option value="">Pilih kerusakan</option>
 <option>LCD / Touchscreen</option><option>Baterai</option><option>Mesin / Mati total</option><option>IC Charger</option><option>Software</option><option>Sinyal / Jaringan</option><option>Kamera</option><option>Speaker / Mikrofon</option><option>Kena air</option><option>Lainnya</option>
-</select>
-</div>
+</select></div>
 <div class="field"><label>Analisa kerusakan *</label><textarea id="analysis" rows="4"></textarea></div>
 <div class="field"><label>Catatan teknisi</label><textarea id="notes"></textarea></div>
 <div class="field"><label>Estimasi biaya (Rp) - opsional</label><input id="cost" type="number" min="0" placeholder="Kosongkan jika belum diketahui"><p class="small">Biaya dapat ditentukan atau diperbarui setelah pengecekan.</p></div>
-<hr>
-<h4>04. Garansi service (opsional)</h4>
-<div class="field">
-<label>Masa garansi</label>
+<hr><h4>04. Garansi service (opsional)</h4>
+<div class="field"><label>Masa garansi</label>
 <select id="warrantyDays">
-<option value="">Tanpa garansi / Tidak diisi</option>
-<option value="3">Garansi 3 hari</option><option value="7">Garansi 7 hari</option><option value="30">Garansi 30 hari</option>
-</select>
-<p class="small">Masa garansi mulai dihitung saat status service diubah menjadi SELESAI.</p>
-</div>
+<option value="">Tanpa garansi / Tidak diisi</option><option value="3">Garansi 3 hari</option><option value="7">Garansi 7 hari</option><option value="30">Garansi 30 hari</option>
+</select><p class="small">Masa garansi mulai dihitung saat status service diubah menjadi SELESAI.</p></div>
 <p style="background:#eaf5ef;padding:12px;border-radius:8px;font-size:12px">Status awal: PENGECEKAN</p>
 <button class="primary full" onclick="saveService()">SIMPAN SERVICE</button>
 </div>
@@ -169,10 +132,8 @@ body *{visibility:hidden!important}
 <div class="card">
 <label>Pilih bulan</label><input type="month" id="month" onchange="renderReports()">
 <div class="stats" style="margin-top:12px">
-<div class="stat">Total<strong id="mTotal">0</strong></div>
-<div class="stat">Pengecekan<strong id="mCheck">0</strong></div>
-<div class="stat">Pengerjaan<strong id="mWork">0</strong></div>
-<div class="stat">Selesai<strong id="mDone">0</strong></div>
+<div class="stat">Total<strong id="mTotal">0</strong></div><div class="stat">Pengecekan<strong id="mCheck">0</strong></div>
+<div class="stat">Pengerjaan<strong id="mWork">0</strong></div><div class="stat">Selesai<strong id="mDone">0</strong></div>
 </div>
 <button class="primary full" style="margin-top:12px" onclick="exportCSV()">DOWNLOAD EXCEL / CSV</button>
 </div>
@@ -184,8 +145,7 @@ body *{visibility:hidden!important}
 <div class="card">
 <h3>JUNIOR CELL SERVICE HANDPHONE</h3>
 <p>Jl. Sumatra Wetan Kali Balung</p><p>088991638913</p>
-<hr>
-<b>PRINTER BLUETOOTH UNIVERSAL (BLE)</b>
+<hr><b>PRINTER BLUETOOTH UNIVERSAL (BLE)</b>
 <div class="printer-status">
 <span id="printerDot" class="printer-dot"></span>
 <div><b id="printerState">Printer belum terhubung</b><div class="small" id="printerName">Belum ada perangkat dipilih</div></div>
@@ -196,22 +156,16 @@ body *{visibility:hidden!important}
 <button class="secondary" onclick="testPrint()">TEST PRINT</button>
 </div>
 <button class="danger full" style="margin-top:9px" onclick="disconnectPrinter()">PUTUSKAN PRINTER</button>
-<div class="info-box">
-<strong>Penting:</strong> Fitur ini menggunakan Web Bluetooth BLE. Printer Bluetooth Classic/SPP tidak dapat diakses langsung dari halaman web. Nama perangkat tidak dibatasi, tetapi printer harus menyediakan layanan BLE yang dapat ditulis dan protokol cetak yang sesuai.
-</div>
+<div class="info-box"><b>Informasi:</b> Fitur menggunakan Web Bluetooth BLE. Printer Bluetooth Classic/SPP tidak dapat diakses langsung dari halaman web. Printer harus menyediakan layanan BLE yang dapat ditulis dan protokol cetak yang sesuai.</div>
 <div class="good-box" id="browserInfo">Memeriksa dukungan browser...</div>
-<hr>
-<b>DIAGNOSTIK BLUETOOTH</b>
+<hr><b>DIAGNOSTIK BLUETOOTH</b>
 <div id="bleLog">Belum ada pemeriksaan.</div>
 <button class="muted full" style="margin-top:8px" onclick="clearBLELog()">BERSIHKAN LOG</button>
-<hr>
-<button class="primary full" onclick="backup()">BACKUP DATABASE</button>
-<hr>
-<label>Pulihkan data JSON</label><input type="file" id="restoreFile" accept=".json">
+<hr><button class="primary full" onclick="backup()">BACKUP DATABASE</button>
+<hr><label>Pulihkan data JSON</label><input type="file" id="restoreFile" accept=".json">
 <button class="secondary full" style="margin-top:10px" onclick="restore()">RESTORE DATABASE</button>
 </div>
 </section>
-
 </main>
 
 <nav class="nav">
@@ -228,32 +182,18 @@ body *{visibility:hidden!important}
 <div class="modal-body"><div id="previewPaper" class="paper"></div></div>
 <div class="modal-foot">
 <button class="muted" onclick="closePreview()">KEMBALI</button>
-<button class="primary" onclick="confirmPrint()">PRINT 58MM</button>
+<button class="primary" id="printButton" onclick="confirmPrint()">PRINT 58MM</button>
 </div>
 </div>
 </div>
-<div id="receiptPrint"></div>
 
 <script>
 "use strict";
-
 const DB="JUNIOR_CELL_PREMIUM_V1";
 let services=[];
 let pendingPrint=null;
+let bleDevice=null,bleServer=null,bleCharacteristic=null,bleServiceUUID="",printerBusy=false;
 
-/* ================= PRINTER BLE UNIVERSAL ================= */
-
-let bleDevice=null;
-let bleServer=null;
-let bleCharacteristic=null;
-let bleServiceUUID="";
-let printerBusy=false;
-
-/*
-  Daftar layanan BLE umum yang sering digunakan perangkat printer.
-  Ini bukan daftar universal seluruh printer. Layanan vendor yang tidak
-  tercantum perlu ditambahkan setelah UUID diketahui.
-*/
 const BLE_SERVICES=[
 "000018f0-0000-1000-8000-00805f9b34fb",
 "0000ff00-0000-1000-8000-00805f9b34fb",
@@ -264,7 +204,6 @@ const BLE_SERVICES=[
 "49535343-fe7d-4ae5-8fa9-9fafd205e455",
 "e7810a71-73ae-499d-8c15-faa9aef0c3f2"
 ];
-
 const BLE_SERVICE_LABELS={
 "000018f0-0000-1000-8000-00805f9b34fb":"Printer Service",
 "0000ff00-0000-1000-8000-00805f9b34fb":"Vendor FF00",
@@ -276,476 +215,219 @@ const BLE_SERVICE_LABELS={
 "e7810a71-73ae-499d-8c15-faa9aef0c3f2":"Vendor BLE"
 };
 
-function logBLE(message){
-const el=$("bleLog");
-if(!el)return;
-const time=new Date().toLocaleTimeString("id-ID");
-el.textContent=time+" · "+message+"\n"+el.textContent;
-}
-
-function clearBLELog(){
-$("bleLog").textContent="Log dibersihkan.";
-}
-
-function printerUI(connected,message){
-$("printerDot").classList.toggle("connected",!!connected);
-$("printerState").textContent=connected?"PRINTER TERHUBUNG":"PRINTER BELUM TERHUBUNG";
-$("printerName").textContent=message||"Belum ada perangkat dipilih";
-$("connectPrinterBtn").disabled=!!connected;
-}
-
-function checkBrowser(){
-const secure=window.isSecureContext;
-const hasBluetooth=!!(navigator.bluetooth);
-const ua=navigator.userAgent||"";
-let message="";
-
-if(!secure){
-message="KONTEKS TIDAK AMAN. Buka website melalui HTTPS atau localhost. HTTP biasa tidak mengizinkan Web Bluetooth.";
-}else if(!hasBluetooth){
-message="Web Bluetooth tidak tersedia di browser ini. Buka menggunakan Google Chrome Android versi terbaru secara langsung, bukan browser dalam aplikasi.";
-}else{
-message="Browser mendukung Web Bluetooth dan halaman berada pada konteks aman. Pastikan Bluetooth HP aktif dan izin perangkat diberikan.";
-}
-
-$("browserInfo").textContent=message;
-logBLE("Pemeriksaan browser: secureContext="+secure+", WebBluetooth="+hasBluetooth);
-logBLE("Browser: "+ua.substring(0,100));
-return secure&&hasBluetooth;
-}
-
-function bleSupported(){
-if(!window.isSecureContext){
-alert("Halaman tidak berada di HTTPS atau localhost.\n\nBuka alamat GitHub Pages dengan awalan https://");
-return false;
-}
-if(!navigator.bluetooth){
-alert("Web Bluetooth tidak tersedia pada browser ini.\n\nGunakan Google Chrome Android terbaru dan buka halaman secara langsung, bukan dari browser dalam aplikasi.");
-return false;
-}
-if(!navigator.bluetooth.requestDevice){
-alert("Browser tidak menyediakan fungsi pemilihan perangkat Bluetooth.");
-return false;
-}
-return true;
-}
-
-async function connectPrinter(){
-if(!bleSupported())return;
-
-try{
-$("connectPrinterBtn").disabled=true;
-$("printerState").textContent="MENUNGGU PILIHAN PERANGKAT...";
-logBLE("Meminta daftar perangkat Bluetooth BLE.");
-logBLE("Nama perangkat tidak difilter. Pilih printer yang ingin digunakan.");
-
-/*
-  acceptAllDevices membuat nama perangkat tidak dikunci ke satu merek.
-  optionalServices tetap diperlukan agar browser memberi izin akses
-  ke layanan BLE yang akan diperiksa.
-*/
-bleDevice=await navigator.bluetooth.requestDevice({
-acceptAllDevices:true,
-optionalServices:BLE_SERVICES
-});
-
-logBLE("Perangkat dipilih: "+(bleDevice.name||"Nama tidak tersedia"));
-logBLE("ID perangkat: "+bleDevice.id);
-
-bleDevice.removeEventListener("gattserverdisconnected",onPrinterDisconnected);
-bleDevice.addEventListener("gattserverdisconnected",onPrinterDisconnected);
-
-await openPrinterConnection();
-
-}catch(e){
-console.error(e);
-printerUI(false,"Gagal: "+(e.message||e));
-logBLE("Koneksi gagal: "+(e.name||"Error")+" - "+e.message);
-$("connectPrinterBtn").disabled=false;
-
-if(e.name==="NotFoundError"){
-logBLE("Pemilihan perangkat dibatalkan atau tidak ada perangkat yang dipilih.");
-}else{
-alert("Koneksi printer gagal:\n"+e.message+"\n\nPeriksa log diagnostik.");
-}
-}
-}
-
-function onPrinterDisconnected(){
-bleServer=null;
-bleCharacteristic=null;
-bleServiceUUID="";
-printerUI(false,"Koneksi Bluetooth terputus.");
-$("connectPrinterBtn").disabled=false;
-logBLE("Perangkat terputus dari GATT.");
-}
-
-async function openPrinterConnection(){
-if(!bleDevice)throw new Error("Pilih perangkat printer terlebih dahulu.");
-if(!bleDevice.gatt)throw new Error("Perangkat tidak menyediakan layanan GATT BLE.");
-
-if(bleDevice.gatt.connected){
-bleServer=bleDevice.gatt;
-}else{
-bleServer=await bleDevice.gatt.connect();
-}
-
-logBLE("GATT berhasil terhubung.");
-logBLE("Mulai pemeriksaan layanan BLE.");
-
-let foundCharacteristic=null;
-let foundService="";
-
-for(const serviceUUID of BLE_SERVICES){
-try{
-const service=await bleServer.getPrimaryService(serviceUUID);
-logBLE("Layanan ditemukan: "+(BLE_SERVICE_LABELS[serviceUUID]||serviceUUID));
-
-const chars=await service.getCharacteristics();
-for(const ch of chars){
-const canWrite=ch.properties.write||ch.properties.writeWithoutResponse;
-logBLE("Characteristic "+ch.uuid+" | write="+ch.properties.write+" | writeWithoutResponse="+ch.properties.writeWithoutResponse);
-
-if(canWrite){
-foundCharacteristic=ch;
-foundService=serviceUUID;
-break;
-}
-}
-if(foundCharacteristic)break;
-
-}catch(e){
-logBLE("Layanan tidak tersedia/tidak diizinkan: "+serviceUUID);
-}
-}
-
-if(!foundCharacteristic){
-throw new Error("Perangkat terhubung, tetapi layanan BLE dengan karakteristik WRITE tidak ditemukan. Bisa jadi printer menggunakan UUID khusus atau Bluetooth Classic/SPP.");
-}
-
-bleCharacteristic=foundCharacteristic;
-bleServiceUUID=foundService;
-
-printerUI(true,(bleDevice.name||"Printer Bluetooth")+" · BLE siap");
-logBLE("Karakteristik tulis dipilih: "+foundCharacteristic.uuid);
-logBLE("Koneksi siap untuk pengiriman data.");
-
-return true;
-}
-
-async function reconnectPrinter(){
-try{
-if(!bleDevice){
-alert("Belum ada perangkat yang dipilih. Tekan CARI / PILIH PRINTER terlebih dahulu.");
-return;
-}
-if(bleDevice.gatt&&bleDevice.gatt.connected&&bleCharacteristic){
-printerUI(true,(bleDevice.name||"Printer")+" · BLE siap");
-logBLE("Printer masih terhubung.");
-return;
-}
-await openPrinterConnection();
-alert("Printer berhasil tersambung kembali.");
-}catch(e){
-printerUI(false,e.message);
-logBLE("Sambung ulang gagal: "+e.message);
-alert("Gagal menyambungkan ulang:\n"+e.message);
-}
-}
-
-function disconnectPrinter(){
-try{
-if(bleDevice&&bleDevice.gatt&&bleDevice.gatt.connected){
-bleDevice.gatt.disconnect();
-}
-}catch(e){
-console.error(e);
-}
-bleServer=null;
-bleCharacteristic=null;
-bleServiceUUID="";
-printerUI(false,"Printer diputus secara manual.");
-$("connectPrinterBtn").disabled=false;
-logBLE("Koneksi printer diputus.");
-}
-
-async function writeBLE(data){
-if(!bleCharacteristic)throw new Error("Karakteristik printer belum siap.");
-
-const chunkSize=20;
-for(let i=0;i<data.length;i+=chunkSize){
-const chunk=data.slice(i,i+chunkSize);
-
-if(bleCharacteristic.properties.writeWithoutResponse&&bleCharacteristic.writeValueWithoutResponse){
-await bleCharacteristic.writeValueWithoutResponse(chunk);
-}else if(bleCharacteristic.properties.write&&bleCharacteristic.writeValueWithResponse){
-await bleCharacteristic.writeValueWithResponse(chunk);
-}else if(bleCharacteristic.writeValue){
-await bleCharacteristic.writeValue(chunk);
-}else{
-throw new Error("Karakteristik tidak mendukung penulisan data.");
-}
-await new Promise(resolve=>setTimeout(resolve,25));
-}
-}
-
-function receiptPlainText(r,type){
-const holder=document.createElement("div");
-holder.innerHTML=buildReceipt(r,type);
-return (holder.innerText||holder.textContent||"")
-.replace(/\r/g,"")
-.replace(/[ \t]+\n/g,"\n")
-.replace(/\n{3,}/g,"\n\n")
-.trim();
-}
-
-function makeEscPos(text){
-const encoder=new TextEncoder();
-const parts=[
-new Uint8Array([0x1b,0x40]),
-new Uint8Array([0x1b,0x61,0x00]),
-new Uint8Array([0x1b,0x21,0x00]),
-encoder.encode(text+"\n"),
-new Uint8Array([0x0a,0x0a,0x0a,0x0a])
-];
-let length=0;
-parts.forEach(p=>length+=p.length);
-const output=new Uint8Array(length);
-let offset=0;
-parts.forEach(p=>{
-output.set(p,offset);
-offset+=p.length;
-});
-return output;
-}
-
-async function printReceiptBLE(r,type){
-if(printerBusy)throw new Error("Printer sedang mencetak pekerjaan lain.");
-if(!bleCharacteristic)await openPrinterConnection();
-
-printerBusy=true;
-try{
-const text=receiptPlainText(r,type);
-const bytes=makeEscPos(text);
-logBLE("Mulai mengirim nota "+r.code+" ("+bytes.length+" byte).");
-await writeBLE(bytes);
-logBLE("Pengiriman data nota selesai.");
-return true;
-}finally{
-printerBusy=false;
-}
-}
-
-async function testPrint(){
-if(!bleDevice){
-alert("Pilih printer Bluetooth terlebih dahulu.");
-return;
-}
-try{
-if(!bleCharacteristic)await openPrinterConnection();
-
-const testText=
-"JUNIOR CELL\n"+
-"SERVICE HANDPHONE\n"+
-"UNIVERSAL BLE TEST\n"+
-"------------------------------\n"+
-"TES KONEKSI BLUETOOTH\n"+
-"PERANGKAT: "+(bleDevice.name||"PRINTER")+"\n"+
-"------------------------------\n"+
-"Jika tulisan ini tercetak,\n"+
-"koneksi data berhasil.\n\n"+
-"TERIMA KASIH\n";
-
-await writeBLE(makeEscPos(testText));
-logBLE("Perintah test print berhasil dikirim.");
-alert("Data test print berhasil dikirim.\nPeriksa apakah kertas keluar dari printer.");
-}catch(e){
-console.error(e);
-logBLE("Test print gagal: "+e.message);
-alert("Test print gagal:\n"+e.message);
-}
-}
-
-/* ================= DATABASE ================= */
-
-try{
-const raw=JSON.parse(localStorage.getItem(DB)||"[]");
-services=Array.isArray(raw)?raw:[];
-}catch(e){services=[]}
-
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=n=>"Rp"+Number(n||0).toLocaleString("id-ID");
 const costText=r=>(r.cost===null||r.cost===undefined||r.cost==="")?"Belum ditentukan":money(r.cost);
 const dateText=d=>{const x=new Date(d);return isNaN(x)?"-":x.toLocaleString("id-ID")};
 
-function warrantyEnd(r){
-if(!r.warrantyDays||!r.finishedAt)return null;
-const d=new Date(r.finishedAt);
-d.setDate(d.getDate()+Number(r.warrantyDays));
-return d;
+function logBLE(message){
+const el=$("bleLog");if(!el)return;
+el.textContent=new Date().toLocaleTimeString("id-ID")+" · "+message+"\n"+el.textContent;
 }
-function dateOnly(d){
-if(!d)return "-";
-return new Date(d).toLocaleDateString("id-ID",{day:"2-digit",month:"2-digit",year:"numeric"});
+function clearBLELog(){$("bleLog").textContent="Log dibersihkan."}
+function printerUI(connected,message){
+$("printerDot").classList.toggle("connected",!!connected);
+$("printerState").textContent=connected?"PRINTER TERHUBUNG":"PRINTER BELUM TERHUBUNG";
+$("printerName").textContent=message||"Belum ada perangkat dipilih";
+$("connectPrinterBtn").disabled=!!connected;
 }
-function save(){
-try{localStorage.setItem(DB,JSON.stringify(services));return true}
-catch(e){alert("Gagal menyimpan. Penyimpanan penuh? Segera backup database.");return false}
+function checkBrowser(){
+const secure=window.isSecureContext,hasBluetooth=!!navigator.bluetooth;
+let message=!secure?"KONTEKS TIDAK AMAN. Gunakan HTTPS atau localhost.":!hasBluetooth?"Web Bluetooth tidak tersedia. Gunakan Chrome Android terbaru.":"Browser mendukung Web Bluetooth. Pastikan Bluetooth HP aktif.";
+$("browserInfo").textContent=message;
+logBLE("Pemeriksaan browser: secureContext="+secure+", WebBluetooth="+hasBluetooth);
+logBLE("Browser: "+(navigator.userAgent||"").substring(0,100));
+return secure&&hasBluetooth;
 }
-function show(id,btn){
-document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-$(id).classList.add("active");
-document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
-if(btn)btn.classList.add("active");
-else{
-const b=[...document.querySelectorAll(".nav button")].find(x=>x.getAttribute("onclick")?.includes("'"+id+"'"));
-if(b)b.classList.add("active");
+function bleSupported(){
+if(!window.isSecureContext){alert("Buka halaman melalui HTTPS atau localhost.");return false}
+if(!navigator.bluetooth||!navigator.bluetooth.requestDevice){alert("Web Bluetooth tidak tersedia. Gunakan Google Chrome Android terbaru.");return false}
+return true;
 }
-renderAll();
-window.scrollTo(0,0);
+async function connectPrinter(){
+if(!bleSupported())return;
+try{
+$("connectPrinterBtn").disabled=true;
+$("printerState").textContent="MENUNGGU PILIHAN PERANGKAT...";
+logBLE("Meminta daftar perangkat BLE.");
+bleDevice=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:BLE_SERVICES});
+logBLE("Perangkat dipilih: "+(bleDevice.name||"Nama tidak tersedia"));
+bleDevice.removeEventListener("gattserverdisconnected",onPrinterDisconnected);
+bleDevice.addEventListener("gattserverdisconnected",onPrinterDisconnected);
+await openPrinterConnection();
+}catch(e){
+printerUI(false,"Gagal: "+e.message);
+$("connectPrinterBtn").disabled=false;
+logBLE("Koneksi gagal: "+e.name+" - "+e.message);
+if(e.name!=="NotFoundError")alert("Koneksi printer gagal:\n"+e.message+"\n\nPeriksa log diagnostik.");
 }
-function badge(s){
-const cls=s==="Selesai"?"done":s==="Pengerjaan"?"work":s==="Dibatalkan"?"cancelled":"check";
-return '<span class="status '+cls+'">'+esc(String(s||"Pengecekan").toUpperCase())+'</span>';
+}
+function onPrinterDisconnected(){
+bleServer=null;bleCharacteristic=null;bleServiceUUID="";
+printerUI(false,"Koneksi Bluetooth terputus.");
+$("connectPrinterBtn").disabled=false;
+logBLE("Perangkat terputus dari GATT.");
+}
+async function openPrinterConnection(){
+if(!bleDevice)throw new Error("Belum ada perangkat printer yang dipilih.");
+if(!bleDevice.gatt)throw new Error("Perangkat tidak menyediakan GATT BLE.");
+bleServer=bleDevice.gatt.connected?bleDevice.gatt:await bleDevice.gatt.connect();
+logBLE("GATT berhasil terhubung. Memeriksa layanan BLE.");
+let found=null,foundService="";
+for(const uuid of BLE_SERVICES){
+try{
+const service=await bleServer.getPrimaryService(uuid);
+logBLE("Layanan ditemukan: "+(BLE_SERVICE_LABELS[uuid]||uuid));
+const chars=await service.getCharacteristics();
+for(const ch of chars){
+logBLE("Characteristic "+ch.uuid+" | write="+ch.properties.write+" | writeWithoutResponse="+ch.properties.writeWithoutResponse);
+if(ch.properties.write||ch.properties.writeWithoutResponse){found=ch;foundService=uuid;break}
+}
+if(found)break;
+}catch(e){logBLE("Layanan tidak tersedia/tidak diizinkan: "+uuid)}
+}
+if(!found)throw new Error("Layanan BLE dengan karakteristik WRITE tidak ditemukan. UUID printer mungkin khusus atau printer memakai Bluetooth Classic/SPP.");
+bleCharacteristic=found;bleServiceUUID=foundService;
+printerUI(true,(bleDevice.name||"Printer Bluetooth")+" · BLE siap");
+logBLE("Karakteristik tulis dipilih: "+found.uuid);
+return true;
+}
+async function reconnectPrinter(){
+try{
+if(!bleDevice){alert("Belum ada perangkat yang dipilih. Tekan CARI / PILIH PRINTER terlebih dahulu.");return}
+if(bleDevice.gatt&&bleDevice.gatt.connected&&bleCharacteristic){
+printerUI(true,(bleDevice.name||"Printer")+" · BLE siap");logBLE("Printer masih terhubung.");return;
+}
+await openPrinterConnection();
+alert("Printer berhasil tersambung kembali.");
+}catch(e){
+printerUI(false,e.message);logBLE("Sambung ulang gagal: "+e.message);
+alert("Gagal menyambungkan ulang:\n"+e.message);
+}
+}
+function disconnectPrinter(){
+try{if(bleDevice&&bleDevice.gatt&&bleDevice.gatt.connected)bleDevice.gatt.disconnect()}catch(e){}
+bleServer=null;bleCharacteristic=null;bleServiceUUID="";
+printerUI(false,"Printer diputus secara manual.");
+$("connectPrinterBtn").disabled=false;
+logBLE("Koneksi printer diputus.");
+}
+async function writeBLE(data){
+if(!bleCharacteristic)throw new Error("Karakteristik printer belum siap.");
+const chunkSize=20;
+for(let i=0;i<data.length;i+=chunkSize){
+const chunk=data.slice(i,i+chunkSize);
+if(bleCharacteristic.properties.writeWithoutResponse&&bleCharacteristic.writeValueWithoutResponse){
+await bleCharacteristic.writeValueWithoutResponse(chunk);
+}else if(bleCharacteristic.properties.write&&bleCharacteristic.writeValueWithResponse){
+await bleCharacteristic.writeValueWithResponse(chunk);
+}else if(bleCharacteristic.writeValue){await bleCharacteristic.writeValue(chunk)}
+else throw new Error("Karakteristik tidak mendukung penulisan data.");
+await new Promise(resolve=>setTimeout(resolve,25));
+}
+}
+function receiptPlainText(r,type){
+const holder=document.createElement("div");holder.innerHTML=buildReceipt(r,type);
+return(holder.innerText||holder.textContent||"").replace(/\r/g,"").replace(/[ \t]+\n/g,"\n").replace(/\n{3,}/g,"\n\n").trim();
+}
+function makeEscPos(text){
+const encoder=new TextEncoder();
+const parts=[new Uint8Array([0x1b,0x40]),new Uint8Array([0x1b,0x61,0x00]),new Uint8Array([0x1b,0x21,0x00]),encoder.encode(text+"\n"),new Uint8Array([0x0a,0x0a,0x0a,0x0a])];
+let length=0;parts.forEach(p=>length+=p.length);
+const output=new Uint8Array(length);let offset=0;
+parts.forEach(p=>{output.set(p,offset);offset+=p.length});
+return output;
+}
+async function printReceiptBLE(r,type){
+if(printerBusy)throw new Error("Printer sedang mencetak pekerjaan lain.");
+printerBusy=true;
+try{
+/* Sambungkan ulang perangkat yang sama jika koneksi terputus. */
+if(!bleDevice)throw new Error("Belum ada printer yang dipilih. Hubungkan printer dari Pengaturan terlebih dahulu.");
+if(!bleDevice.gatt.connected||!bleCharacteristic)await openPrinterConnection();
+const bytes=makeEscPos(receiptPlainText(r,type));
+logBLE("Mengirim nota "+r.code+" ("+bytes.length+" byte).");
+await writeBLE(bytes);
+logBLE("Pengiriman nota selesai.");
+return true;
+}finally{printerBusy=false}
+}
+async function testPrint(){
+if(!bleDevice){alert("Pilih printer Bluetooth terlebih dahulu.");return}
+try{
+if(!bleCharacteristic||!bleDevice.gatt.connected)await openPrinterConnection();
+const testText="JUNIOR CELL\nSERVICE HANDPHONE\nUNIVERSAL BLE TEST\n------------------------------\nTES KONEKSI BLUETOOTH\nPERANGKAT: "+(bleDevice.name||"PRINTER")+"\n------------------------------\nJika tulisan ini tercetak,\nkoneksi data berhasil.\n\nTERIMA KASIH\n";
+await writeBLE(makeEscPos(testText));
+logBLE("Perintah test print berhasil dikirim.");
+alert("Data test print berhasil dikirim. Periksa printer.");
+}catch(e){logBLE("Test print gagal: "+e.message);alert("Test print gagal:\n"+e.message)}
 }
 
-/* SIMPAN SERVICE */
+/* DATABASE */
+try{const raw=JSON.parse(localStorage.getItem(DB)||"[]");services=Array.isArray(raw)?raw:[]}catch(e){services=[]}
+function warrantyEnd(r){if(!r.warrantyDays||!r.finishedAt)return null;const d=new Date(r.finishedAt);d.setDate(d.getDate()+Number(r.warrantyDays));return d}
+function dateOnly(d){if(!d)return "-";return new Date(d).toLocaleDateString("id-ID",{day:"2-digit",month:"2-digit",year:"numeric"})}
+function save(){try{localStorage.setItem(DB,JSON.stringify(services));return true}catch(e){alert("Gagal menyimpan. Penyimpanan penuh? Segera backup database.");return false}}
+function show(id,btn){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$(id).classList.add("active");
+document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+if(btn)btn.classList.add("active");else{const b=[...document.querySelectorAll(".nav button")].find(x=>x.getAttribute("onclick")?.includes("'"+id+"'"));if(b)b.classList.add("active")}
+renderAll();window.scrollTo(0,0);
+}
+function badge(s){const cls=s==="Selesai"?"done":s==="Pengerjaan"?"work":s==="Dibatalkan"?"cancelled":"check";return'<span class="status '+cls+'">'+esc(String(s||"Pengecekan").toUpperCase())+'</span>'}
 function saveService(){
 const v=id=>$(id).value.trim();
-if(!v("name")||!v("wa")||!v("brand")||!v("model")||!v("kind")||!v("analysis")){
-alert("Lengkapi data wajib!");return;
-}
+if(!v("name")||!v("wa")||!v("brand")||!v("model")||!v("kind")||!v("analysis")){alert("Lengkapi data wajib!");return}
 const now=new Date(),stamp=Date.now();
-const r={
-id:String(stamp),
-code:"JC-"+now.getFullYear()+String(now.getMonth()+1).padStart(2,"0")+String(now.getDate()).padStart(2,"0")+"-"+String(stamp).slice(-5),
-name:v("name"),wa:v("wa"),address:v("address"),
-brand:v("brand"),model:v("model"),color:v("color"),
-accessories:v("accessories"),kind:v("kind"),
-analysis:v("analysis"),notes:v("notes"),
-cost:v("cost")===""?null:Number(v("cost")),
-warrantyDays:v("warrantyDays")?Number(v("warrantyDays")):0,
-status:"Pengecekan",date:now.toISOString(),
-history:[{status:"Pengecekan",date:now.toISOString()}],picked:false
-};
-services.unshift(r);
-if(!save()){services.shift();return}
-["name","wa","address","brand","model","color","accessories","kind","analysis","notes","cost"].forEach(id=>$(id).value="");
-$("warrantyDays").value="";
-alert("Service berhasil disimpan. Nomor: "+r.code);
-show("services");
+const r={id:String(stamp),code:"JC-"+now.getFullYear()+String(now.getMonth()+1).padStart(2,"0")+String(now.getDate()).padStart(2,"0")+"-"+String(stamp).slice(-5),name:v("name"),wa:v("wa"),address:v("address"),brand:v("brand"),model:v("model"),color:v("color"),accessories:v("accessories"),kind:v("kind"),analysis:v("analysis"),notes:v("notes"),cost:v("cost")===""?null:Number(v("cost")),warrantyDays:v("warrantyDays")?Number(v("warrantyDays")):0,status:"Pengecekan",date:now.toISOString(),history:[{status:"Pengecekan",date:now.toISOString()}],picked:false};
+services.unshift(r);if(!save()){services.shift();return}
+["name","wa","address","brand","model","color","accessories","kind","analysis","notes","cost"].forEach(id=>$(id).value="");$("warrantyDays").value="";
+alert("Service berhasil disimpan. Nomor: "+r.code);show("services");
 }
-
-/* EDIT BIAYA SERVICE SELESAI */
 function editCost(id){
-const r=services.find(x=>x.id===id);
-if(!r)return;
-if(r.status!=="Selesai"){alert("Biaya final hanya dapat diedit setelah status Selesai.");return;}
-const current=(r.cost===null||r.cost===undefined)?"":r.cost;
-const input=prompt("Masukkan biaya final service (angka saja):",current);
-if(input===null)return;
-const value=input.trim();
-if(value===""||!Number.isFinite(Number(value))||Number(value)<0){
-alert("Masukkan nominal biaya yang valid.");return;
+const r=services.find(x=>x.id===id);if(!r)return;
+if(r.status!=="Selesai"){alert("Biaya final hanya dapat diedit setelah status Selesai.");return}
+const input=prompt("Masukkan biaya final service (angka saja):",r.cost??"");if(input===null)return;
+if(input.trim()===""||!Number.isFinite(Number(input))||Number(input)<0){alert("Masukkan nominal biaya yang valid.");return}
+const old=r.cost;r.cost=Number(input);if(!save()){r.cost=old;return}renderAll();alert("Biaya berhasil diperbarui menjadi "+money(r.cost)+".");
 }
-const oldCost=r.cost;
-r.cost=Number(value);
-if(!save()){r.cost=oldCost;return}
-renderAll();
-alert("Biaya berhasil diperbarui menjadi "+money(r.cost)+". Nota akan menggunakan biaya terbaru.");
-}
-
-/* EDIT MASA GARANSI */
 function editWarranty(id){
-const r=services.find(x=>x.id===id);
-if(!r)return;
-if(r.status!=="Selesai"){alert("Garansi hanya dapat diedit setelah status Selesai.");return;}
-const pilihan=prompt("EDIT MASA GARANSI\n\n0 = Tanpa garansi\n3 = Garansi 3 hari\n7 = Garansi 7 hari\n30 = Garansi 30 hari\n\nMasukkan pilihan:",String(r.warrantyDays||0));
-if(pilihan===null)return;
-const days=Number(pilihan);
-if(![0,3,7,30].includes(days)){alert("Pilihan hanya 0, 3, 7, atau 30 hari.");return;}
-const oldDays=r.warrantyDays;
-r.warrantyDays=days;
-if(!save()){r.warrantyDays=oldDays;return}
-renderAll();
-if(days===0)alert("Garansi berhasil diubah menjadi tanpa garansi.");
-else alert("Garansi berhasil diubah menjadi "+days+" hari.\nBerlaku sampai: "+dateOnly(warrantyEnd(r)));
+const r=services.find(x=>x.id===id);if(!r)return;
+if(r.status!=="Selesai"){alert("Garansi hanya dapat diedit setelah status Selesai.");return}
+const p=prompt("EDIT MASA GARANSI\n\n0 = Tanpa garansi\n3 = Garansi 3 hari\n7 = Garansi 7 hari\n30 = Garansi 30 hari\n\nMasukkan pilihan:",String(r.warrantyDays||0));if(p===null)return;
+const days=Number(p);if(![0,3,7,30].includes(days)){alert("Pilihan hanya 0, 3, 7, atau 30 hari.");return}
+const old=r.warrantyDays;r.warrantyDays=days;if(!save()){r.warrantyDays=old;return}
+renderAll();alert(days===0?"Garansi diubah menjadi tanpa garansi.":"Garansi "+days+" hari. Berlaku sampai: "+dateOnly(warrantyEnd(r)));
 }
-
-/* UPDATE STATUS + AUTO PRINT */
 async function updateStatus(id,s){
-const r=services.find(x=>x.id===id);
-if(!r)return;
-if(r.status==="Dibatalkan"){
-alert("Service yang dibatalkan tidak dapat diubah statusnya.");
-renderServices();return;
-}
-const oldStatus=r.status;
-if(oldStatus===s)return;
-
-if(s==="Selesai"){
-if(!confirm("Ubah status service menjadi SELESAI?\n\nTekan OK untuk menyimpan dan mencetak nota otomatis.")){
-renderServices();return;
-}
-}
-
-const oldHistory=Array.isArray(r.history)?r.history.slice():[];
-const oldFinished=r.finishedAt;
-r.status=s;
-r.history=oldHistory.concat([{status:s,date:new Date().toISOString()}]);
+const r=services.find(x=>x.id===id);if(!r)return;
+if(r.status==="Dibatalkan"){alert("Service yang dibatalkan tidak dapat diubah statusnya.");renderServices();return}
+const oldStatus=r.status;if(oldStatus===s)return;
+if(s==="Selesai"&&!confirm("Ubah status service menjadi SELESAI?\n\nTekan OK untuk menyimpan dan mencetak nota otomatis.")){renderServices();return}
+const oldHistory=Array.isArray(r.history)?r.history.slice():[],oldFinished=r.finishedAt;
+r.status=s;r.history=oldHistory.concat([{status:s,date:new Date().toISOString()}]);
 if(s==="Selesai"&&oldStatus!=="Selesai")r.finishedAt=new Date().toISOString();
 if(s!=="Selesai"&&oldStatus==="Selesai")delete r.finishedAt;
-
-if(!save()){
-r.status=oldStatus;r.history=oldHistory;
-if(oldFinished)r.finishedAt=oldFinished;else delete r.finishedAt;
-return;
-}
+if(!save()){r.status=oldStatus;r.history=oldHistory;if(oldFinished)r.finishedAt=oldFinished;else delete r.finishedAt;return}
 renderAll();
-
 if(s==="Selesai"){
-if(!bleCharacteristic){
-alert("Status berhasil disimpan.\nPrinter belum terhubung. Hubungkan printer di Pengaturan, lalu gunakan PREVIEW AMBIL untuk mencetak manual.");
-return;
-}
-try{
-await printReceiptBLE(r,"pickup");
-alert("Status berhasil diperbarui dan data nota berhasil dikirim ke printer.");
-}catch(e){
-console.error(e);
-logBLE("Cetak otomatis gagal: "+e.message);
-alert("Status berhasil diperbarui, tetapi cetak BLE gagal:\n"+e.message+"\n\nSilakan gunakan PREVIEW AMBIL untuk cetak manual.");
+if(!bleCharacteristic||!bleDevice||!bleDevice.gatt.connected){alert("Status berhasil disimpan. Printer belum terhubung. Hubungkan printer di Pengaturan, lalu cetak melalui PREVIEW AMBIL.");return}
+try{await printReceiptBLE(r,"pickup");alert("Status berhasil diperbarui dan nota berhasil dikirim ke printer.")}catch(e){logBLE("Cetak otomatis gagal: "+e.message);alert("Status berhasil disimpan, tetapi cetak otomatis gagal:\n"+e.message+"\n\nSilakan buka PREVIEW AMBIL untuk mencetak.")}
 }
 }
-}
-
-/* BATALKAN SERVICE */
 function cancelService(id){
 const r=services.find(x=>x.id===id);if(!r)return;
 if(!confirm("Batalkan service "+r.code+"? Data tetap tersimpan dan status menjadi DIBATALKAN."))return;
 const old=r.status,oldHistory=Array.isArray(r.history)?r.history.slice():[],oldCancelled=r.cancelledAt;
-r.status="Dibatalkan";r.cancelledAt=new Date().toISOString();
-r.history=oldHistory.concat([{status:"Dibatalkan",date:r.cancelledAt}]);
-if(!save()){
-r.status=old;r.history=oldHistory;
-if(oldCancelled)r.cancelledAt=oldCancelled;else delete r.cancelledAt;
-return;
+r.status="Dibatalkan";r.cancelledAt=new Date().toISOString();r.history=oldHistory.concat([{status:"Dibatalkan",date:r.cancelledAt}]);
+if(!save()){r.status=old;r.history=oldHistory;if(oldCancelled)r.cancelledAt=oldCancelled;else delete r.cancelledAt;return}renderAll();
 }
-renderAll();
-}
-
-/* HAPUS DATA */
 function deleteService(id){
-const i=services.findIndex(x=>x.id===id);if(i<0)return;
-const r=services[i];
+const i=services.findIndex(x=>x.id===id);if(i<0)return;const r=services[i];
 if(!confirm("HAPUS PERMANEN data "+r.code+" atas nama "+r.name+"? Data yang dihapus tidak bisa dikembalikan kecuali ada backup."))return;
-const removed=services.splice(i,1)[0];
-if(!save()){services.splice(i,0,removed);return}
-renderAll();
+const removed=services.splice(i,1)[0];if(!save()){services.splice(i,0,removed);return}renderAll();
 }
-
-/* DAFTAR SERVICE */
 function renderServices(){
 if(!$("serviceList"))return;
 const q=($("search").value||"").toLowerCase(),f=$("filter").value;
@@ -753,18 +435,14 @@ const list=services.filter(r=>[r.code,r.name,r.wa,r.brand,r.model,r.kind].join("
 $("serviceList").innerHTML=list.length?list.map(r=>`
 <div class="service">
 <b>${esc(r.name)}</b> ${badge(r.status)}
-<p>${esc(r.code)} · ${esc(r.brand)} ${esc(r.model)}</p>
-<p>WA: ${esc(r.wa)}</p>
-<p>Kerusakan: ${esc(r.kind)}</p>
-<p>Masuk: ${dateText(r.date)}</p>
+<p>${esc(r.code)} · ${esc(r.brand)} ${esc(r.model)}</p><p>WA: ${esc(r.wa)}</p>
+<p>Kerusakan: ${esc(r.kind)}</p><p>Masuk: ${dateText(r.date)}</p>
 ${r.warrantyDays?`<p>Garansi: ${r.warrantyDays} hari</p>`:""}
-${r.status==="Selesai"?`
-<div class="cost-edit">
+${r.status==="Selesai"?`<div class="cost-edit">
 <div>BIAYA FINAL: <b>${costText(r)}</b></div>
 <button class="secondary full" style="margin-top:8px" onclick="editCost('${esc(r.id)}')">✏️ EDIT BIAYA</button>
 <div style="margin-top:10px">MASA GARANSI: <b>${r.warrantyDays?r.warrantyDays+" hari":"Tanpa garansi"}</b>
-${r.warrantyDays&&r.finishedAt?`<p class="small">Berakhir: ${dateOnly(warrantyEnd(r))}</p>`:""}
-</div>
+${r.warrantyDays&&r.finishedAt?`<p class="small">Berakhir: ${dateOnly(warrantyEnd(r))}</p>`:""}</div>
 <button class="secondary full" style="margin-top:8px" onclick="editWarranty('${esc(r.id)}')">🛡️ EDIT GARANSI</button>
 </div>`:""}
 <label>Ubah status</label>
@@ -777,84 +455,69 @@ ${["Pengecekan","Pengerjaan","Selesai","Dibatalkan"].map(s=>`<option value="${s}
 ${r.status==="Selesai"&&!r.picked?`<button class="primary" onclick="openPreview('${esc(r.id)}','pickup')">PREVIEW AMBIL</button>`:""}
 ${r.status!=="Dibatalkan"?`<button class="danger" onclick="cancelService('${esc(r.id)}')">BATALKAN</button>`:""}
 <button class="danger" onclick="deleteService('${esc(r.id)}')">HAPUS</button>
-</div>
-${r.picked?'<p>✓ UNIT SUDAH DIAMBIL</p>':""}
+</div>${r.picked?'<p>✓ UNIT SUDAH DIAMBIL</p>':""}
 </div>`).join(""):'<div class="empty">Belum ada data service.</div>';
 }
-
-/* DETAIL */
 function detail(id){
 const r=services.find(x=>x.id===id);if(!r)return;
 alert("No: "+r.code+"\nNama: "+r.name+"\nWA: "+r.wa+"\nAlamat: "+(r.address||"-")+"\nHP: "+r.brand+" "+r.model+"\nKerusakan: "+r.kind+"\nAnalisa: "+r.analysis+"\nStatus: "+r.status+"\nBiaya: "+costText(r)+"\nGaransi: "+(r.warrantyDays?r.warrantyDays+" hari":"Tidak ada")+(r.warrantyDays&&r.finishedAt?"\nGaransi berakhir: "+dateOnly(warrantyEnd(r)):""));
 }
-
-/* NOTA */
 function buildReceipt(r,type){
 const pickup=type==="pickup",isDone=r.status==="Selesai",hasWarranty=Number(r.warrantyDays)>0,end=warrantyEnd(r);
 return `
-<h2>JUNIOR CELL</h2>
-<p class="center"><b>SERVICE HANDPHONE</b></p>
-<p class="center">Jl. Sumatra Wetan Kali Balung</p>
-<p class="center">WA: 088991638913</p>
-<div class="line"></div>
-<h3>${pickup?"BUKTI PENGAMBILAN":"BUKTI PENERIMAAN SERVICE"}</h3>
-<p>No: <b>${esc(r.code)}</b></p>
-<p>Tanggal: ${esc(dateText(r.date))}</p>
-<div class="line"></div>
-<p class="section">PELANGGAN</p>
-<p>Nama: ${esc(r.name)}</p>
-<p>WA: ${esc(r.wa)}</p>
-${r.address?`<p>Alamat: ${esc(r.address)}</p>`:""}
-<div class="line"></div>
-<p class="section">IDENTITAS HP</p>
-<p>${esc(r.brand)} ${esc(r.model)}</p>
-${r.color?`<p>Warna: ${esc(r.color)}</p>`:""}
+<h2>JUNIOR CELL</h2><p class="center"><b>SERVICE HANDPHONE</b></p>
+<p class="center">Jl. Sumatra Wetan Kali Balung</p><p class="center">WA: 088991638913</p>
+<div class="line"></div><h3>${pickup?"BUKTI PENGAMBILAN":"BUKTI PENERIMAAN SERVICE"}</h3>
+<p>No: <b>${esc(r.code)}</b></p><p>Tanggal: ${esc(dateText(r.date))}</p>
+<div class="line"></div><p class="section">PELANGGAN</p>
+<p>Nama: ${esc(r.name)}</p><p>WA: ${esc(r.wa)}</p>${r.address?`<p>Alamat: ${esc(r.address)}</p>`:""}
+<div class="line"></div><p class="section">IDENTITAS HP</p>
+<p>${esc(r.brand)} ${esc(r.model)}</p>${r.color?`<p>Warna: ${esc(r.color)}</p>`:""}
 <p>Kelengkapan: ${esc(r.accessories||"-")}</p>
-<div class="line"></div>
-<p class="section">KERUSAKAN</p>
-<p>${esc(r.kind)}</p>
-<p>${esc(r.analysis)}</p>
-${r.notes?`<p>Catatan: ${esc(r.notes)}</p>`:""}
-<div class="line"></div>
-<p><b>STATUS: ${esc(r.status.toUpperCase())}</b></p>
-${isDone?`
-<p class="total">TOTAL BIAYA: ${costText(r)}</p>
-${hasWarranty?`<p><b>GARANSI: ${r.warrantyDays} HARI</b></p><p>Berlaku s/d: <b>${dateOnly(end)}</b></p>`:`<p>Garansi: Tidak diberikan</p>`}
-`:`<p>Estimasi biaya: <b>${costText(r)}</b></p>`}
+<div class="line"></div><p class="section">KERUSAKAN</p>
+<p>${esc(r.kind)}</p><p>${esc(r.analysis)}</p>${r.notes?`<p>Catatan: ${esc(r.notes)}</p>`:""}
+<div class="line"></div><p><b>STATUS: ${esc(r.status.toUpperCase())}</b></p>
+${isDone?`<p class="total">TOTAL BIAYA: ${costText(r)}</p>${hasWarranty?`<p><b>GARANSI: ${r.warrantyDays} HARI</b></p><p>Berlaku s/d: <b>${dateOnly(end)}</b></p>`:`<p>Garansi: Tidak diberikan</p>`}`:`<p>Estimasi biaya: <b>${costText(r)}</b></p>`}
 ${pickup?'<p><b>Unit telah diserahkan kepada pelanggan.</b></p>':""}
 <div class="line"></div>
-${!isDone?`
-<p class="center"><b>PERHATIAN!</b></p>
-<p class="warning">Harap nota disimpan dan jangan sampai hilang. Wajib dibawa saat pengambilan unit atau klaim garansi. Nota hilang, garansi hangus dan unit tidak diberikan.</p>
-`:`
-<p class="center"><b>PERHATIAN GARANSI!</b></p>
-<p class="warning">Nota jangan sampai hilang selama masa garansi aktif. Nota hilang, garansi tidak berlaku.</p>
-`}
-<div class="line"></div>
-<p class="thanks">TERIMA KASIH</p>`;
+${!isDone?`<p class="center"><b>PERHATIAN!</b></p><p class="warning">Harap nota disimpan dan jangan sampai hilang. Wajib dibawa saat pengambilan unit atau klaim garansi. Nota hilang, garansi hangus dan unit tidak diberikan.</p>`:`<p class="center"><b>PERHATIAN GARANSI!</b></p><p class="warning">Nota jangan sampai hilang selama masa garansi aktif. Nota hilang, garansi tidak berlaku.</p>`}
+<div class="line"></div><p class="thanks">TERIMA KASIH</p>`;
 }
 
-/* PREVIEW */
+/* PREVIEW DAN CETAK LANGSUNG KE BLE */
 function openPreview(id,type){
 const r=services.find(x=>x.id===id);if(!r)return;
 if(type==="pickup"&&r.status!=="Selesai"){alert("Service belum selesai!");return}
 if(type==="pickup"&&r.picked){alert("Unit ini sudah tercatat diambil.");return}
-pendingPrint={id:id,type:type};
+pendingPrint={id,type};
 $("previewTitle").textContent=type==="pickup"?"Preview Bukti Pengambilan":"Preview Nota Service";
 $("previewPaper").innerHTML=buildReceipt(r,type);
 $("previewModal").classList.add("open");
 }
 function closePreview(){pendingPrint=null;$("previewModal").classList.remove("open")}
-function confirmPrint(){
+async function confirmPrint(){
 if(!pendingPrint)return;
 const job={...pendingPrint},r=services.find(x=>x.id===job.id);
 if(!r){closePreview();return}
 if(job.type==="pickup"&&(r.status!=="Selesai"||r.picked)){alert("Status pengambilan sudah berubah. Periksa kembali data service.");closePreview();return}
-$("receiptPrint").innerHTML=buildReceipt(r,job.type);
-closePreview();
-setTimeout(()=>window.print(),180);
+const btn=$("printButton");
+btn.disabled=true;btn.textContent="MENGIRIM NOTA...";
+try{
+/* Ini mengirim langsung ke printer BLE. Tidak memanggil window.print(). */
+await printReceiptBLE(r,job.type);
+if(job.type==="pickup"){
+r.picked=true;r.pickedAt=new Date().toISOString();
+if(!save()){r.picked=false;delete r.pickedAt}
 }
-window.addEventListener("afterprint",()=>{$("receiptPrint").innerHTML=""});
+closePreview();renderAll();
+alert("Nota berhasil dikirim ke printer.");
+}catch(e){
+console.error(e);logBLE("Cetak nota gagal: "+e.message);
+alert("Cetak gagal:\n"+e.message+"\n\nPeriksa koneksi printer di Pengaturan.");
+}finally{
+btn.disabled=false;btn.textContent="PRINT 58MM";
+}
+}
 
 /* DASHBOARD */
 function renderDashboard(){
@@ -864,19 +527,14 @@ $("working").textContent=services.filter(r=>r.status==="Pengerjaan").length;
 $("finished").textContent=services.filter(r=>r.status==="Selesai").length;
 $("recent").innerHTML=services.slice(0,4).map(r=>`<div class="service"><b>${esc(r.name)}</b><p>${esc(r.brand)} ${esc(r.model)} · ${esc(r.code)}</p>${badge(r.status)}</div>`).join("")||'<div class="empty">Belum ada service.</div>';
 }
-
 /* REKAP */
 function renderReports(){
 const m=$("month").value;if(!m)return;
 const a=services.filter(r=>String(r.date||"").slice(0,7)===m);
-$("mTotal").textContent=a.length;
-$("mCheck").textContent=a.filter(r=>r.status==="Pengecekan").length;
-$("mWork").textContent=a.filter(r=>r.status==="Pengerjaan").length;
-$("mDone").textContent=a.filter(r=>r.status==="Selesai").length;
+$("mTotal").textContent=a.length;$("mCheck").textContent=a.filter(r=>r.status==="Pengecekan").length;
+$("mWork").textContent=a.filter(r=>r.status==="Pengerjaan").length;$("mDone").textContent=a.filter(r=>r.status==="Selesai").length;
 $("monthList").innerHTML=a.map(r=>`<div class="service"><b>${esc(r.code)} · ${esc(r.name)}</b><p>${esc(r.brand)} ${esc(r.model)}</p>${badge(r.status)}${r.status==="Selesai"?`<p>Biaya: ${costText(r)}</p>`:""}</div>`).join("")||'<div class="empty">Belum ada data.</div>';
 }
-
-/* EXPORT CSV */
 function exportCSV(){
 const m=$("month").value;if(!m)return alert("Pilih bulan dahulu.");
 const a=services.filter(r=>String(r.date||"").slice(0,7)===m);
@@ -885,13 +543,10 @@ const csv="\ufeff"+rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')
 downloadBlob(csv,"Rekap-Junior-Cell-"+m+".csv","text/csv;charset=utf-8");
 }
 function downloadBlob(data,name,type){
-const url=URL.createObjectURL(new Blob([data],{type}));
-const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
-setTimeout(()=>URL.revokeObjectURL(url),1000);
+const url=URL.createObjectURL(new Blob([data],{type}));const a=document.createElement("a");
+a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-function backup(){
-downloadBlob(JSON.stringify(services,null,2),"Backup-Junior-Cell.json","application/json");
-}
+function backup(){downloadBlob(JSON.stringify(services,null,2),"Backup-Junior-Cell.json","application/json")}
 function restore(){
 const f=$("restoreFile").files[0];if(!f)return alert("Pilih file JSON dahulu");
 const reader=new FileReader();
@@ -900,18 +555,14 @@ try{
 const data=JSON.parse(reader.result);
 if(!Array.isArray(data)||data.some(r=>!r.id||!r.code||!r.name||!r.date))throw Error();
 if(!confirm("Ganti seluruh database sekarang?"))return;
-const old=services;services=data;
-if(save()){renderAll();alert("Backup berhasil dipulihkan")}else services=old;
+const old=services;services=data;if(save()){renderAll();alert("Backup berhasil dipulihkan")}else services=old;
 }catch(e){alert("File backup tidak valid")}
 };
 reader.readAsText(f);
 }
 function renderAll(){renderDashboard();renderServices();renderReports()}
-
 $("month").value=new Date().getFullYear()+"-"+String(new Date().getMonth()+1).padStart(2,"0");
-renderAll();
-printerUI(false,"Belum ada perangkat printer dipilih.");
-checkBrowser();
+renderAll();printerUI(false,"Belum ada perangkat printer dipilih.");checkBrowser();
 </script>
 </body>
 </html>
