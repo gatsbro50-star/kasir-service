@@ -72,6 +72,7 @@ hr{border:0;border-top:1px solid var(--border);margin:15px 0}
 .printer-dot{width:11px;height:11px;border-radius:50%;background:#aaa;flex-shrink:0}
 .printer-dot.connected{background:#16a05d;box-shadow:0 0 0 4px #16a05d22}
 .printer-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#bleLog{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f8f6;padding:10px;border-radius:8px;font-size:10px;max-height:140px;overflow:auto}
 @media print{
 @page{size:58mm auto;margin:0}
 html,body{width:58mm!important;margin:0!important;padding:0!important;background:#fff!important}
@@ -201,17 +202,19 @@ body *{visibility:hidden!important}
 <span id="printerDot" class="printer-dot"></span>
 <div>
 <b id="printerState">Printer belum terhubung</b>
-<div class="small" id="printerName">Hubungkan printer BLE untuk mulai mencetak.</div>
+<div class="small" id="printerName">Nama perangkat: RPP02N</div>
 </div>
 </div>
-<button class="primary full" id="connectPrinterBtn" onclick="connectPrinter()">🔵 KONEK PRINTER IWARE</button>
+<button class="primary full" id="connectPrinterBtn" onclick="connectPrinter()">🔵 KONEK PRINTER RPP02N</button>
 <div class="printer-actions" style="margin-top:9px">
 <button class="secondary" onclick="reconnectPrinter()">SAMBUNG ULANG</button>
 <button class="secondary" onclick="testPrint()">TEST PRINT</button>
 </div>
 <button class="danger full" style="margin-top:9px" onclick="disconnectPrinter()">PUTUSKAN PRINTER</button>
-<p class="small">Pastikan printer menyala. Pilih perangkat Iware atau RPP02N pada daftar Bluetooth. Koneksi langsung menggunakan Web Bluetooth.</p>
-
+<p class="small">Nyalakan printer Iware C58. Pilih RPP02N pada daftar perangkat Bluetooth. Gunakan Chrome Android melalui HTTPS atau localhost.</p>
+<hr>
+<b>DIAGNOSTIK BLUETOOTH</b>
+<div id="bleLog">Belum ada hasil pemeriksaan.</div>
 <hr>
 <button class="primary full" onclick="backup()">BACKUP DATABASE</button>
 <hr>
@@ -260,12 +263,18 @@ const BLE_SERVICES=[
 "000018f0-0000-1000-8000-00805f9b34fb",
 "0000ff00-0000-1000-8000-00805f9b34fb",
 "0000ffe0-0000-1000-8000-00805f9b34fb",
+"0000fff0-0000-1000-8000-00805f9b34fb",
+"0000ae30-0000-1000-8000-00805f9b34fb",
 "49535343-fe7d-4ae5-8fa9-9fafd205e455",
-"e7810a71-73ae-499d-8c15-faa9aef0c3f2",
-"0000ae30-0000-1000-8000-00805f9b34fb"
+"e7810a71-73ae-499d-8c15-faa9aef0c3f2"
 ];
 
-const BLE_NAMES=["IWARE","C58","RPP02N","58BT"];
+function logBLE(message){
+const el=document.getElementById("bleLog");
+if(el){
+el.textContent=new Date().toLocaleTimeString("id-ID")+" · "+message+"\n"+el.textContent;
+}
+}
 
 function printerUI(connected,message){
 $("printerDot").classList.toggle("connected",!!connected);
@@ -287,34 +296,45 @@ if(!bleSupported())return;
 
 try{
 $("connectPrinterBtn").disabled=true;
-$("printerState").textContent="MENCARI PRINTER BLE...";
-const device=await navigator.bluetooth.requestDevice({
+$("printerState").textContent="MENCARI PRINTER RPP02N...";
+logBLE("Meminta pilihan perangkat BLE.");
+
+bleDevice=await navigator.bluetooth.requestDevice({
 acceptAllDevices:true,
 optionalServices:BLE_SERVICES
 });
 
-bleDevice=device;
+logBLE("Perangkat dipilih: "+(bleDevice.name||"Tanpa nama"));
+
 bleDevice.addEventListener("gattserverdisconnected",()=>{
 bleServer=null;
 bleCharacteristic=null;
 printerUI(false,"Koneksi printer terputus.");
+logBLE("Printer terputus.");
 });
 
 await openPrinterConnection();
+
 }catch(e){
 console.error(e);
 printerUI(false,"Gagal koneksi: "+(e.message||e));
-alert("Koneksi printer gagal.\n"+(e.message||e));
+logBLE("Gagal koneksi: "+e.message);
 $("connectPrinterBtn").disabled=false;
+alert("Koneksi printer gagal:\n"+e.message);
 }
 }
 
 async function openPrinterConnection(){
 if(!bleDevice)throw new Error("Perangkat printer belum dipilih.");
-
 if(!bleDevice.gatt)throw new Error("Perangkat tidak menyediakan GATT BLE.");
 
+if(bleDevice.gatt.connected){
+bleServer=bleDevice.gatt;
+}else{
 bleServer=await bleDevice.gatt.connect();
+}
+
+logBLE("GATT terhubung. Memeriksa layanan printer.");
 
 let characteristic=null;
 let foundService="";
@@ -322,72 +342,63 @@ let foundService="";
 for(const serviceUUID of BLE_SERVICES){
 try{
 const service=await bleServer.getPrimaryService(serviceUUID);
+logBLE("Service ditemukan: "+serviceUUID);
+
 const chars=await service.getCharacteristics();
 
-const writable=chars.find(c=>
-c.properties.writeWithoutResponse||c.properties.write
-);
+for(const ch of chars){
+logBLE("Characteristic: "+ch.uuid+
+" | WRITE="+ch.properties.write+
+" | WRITE_NO_RESPONSE="+ch.properties.writeWithoutResponse);
 
-if(writable){
-characteristic=writable;
+if(ch.properties.writeWithoutResponse||ch.properties.write){
+characteristic=ch;
 foundService=serviceUUID;
 break;
 }
+}
+if(characteristic)break;
+
 }catch(e){
-console.log("Layanan tidak tersedia:",serviceUUID);
+logBLE("Service tidak tersedia: "+serviceUUID);
 }
 }
 
 if(!characteristic){
-throw new Error("Layanan BLE printer ditemukan, tetapi karakteristik WRITE tidak ditemukan. UUID printer perlu diperiksa.");
+throw new Error("GATT terhubung tetapi karakteristik WRITE tidak ditemukan. UUID printer perlu dideteksi.");
 }
 
 bleCharacteristic=characteristic;
-printerUI(true,(bleDevice.name||"Iware C58")+" · BLE siap mencetak");
-console.log("BLE service:",foundService);
-console.log("BLE characteristic:",characteristic.uuid);
+
+printerUI(true,(bleDevice.name||"RPP02N")+" · BLE siap");
+logBLE("Siap mencetak. Service: "+foundService);
+logBLE("Characteristic aktif: "+characteristic.uuid);
+
 return true;
 }
 
 async function reconnectPrinter(){
-if(!navigator.bluetooth){
-alert("Web Bluetooth tidak tersedia.");
-return;
-}
-
 try{
-if(bleDevice&&bleDevice.gatt&&bleDevice.gatt.connected){
-printerUI(true,(bleDevice.name||"Iware C58")+" · Terhubung");
+if(!bleDevice){
+alert("Tekan KONEK PRINTER terlebih dahulu.");
 return;
 }
 
-if(navigator.bluetooth.getDevices){
-const devices=await navigator.bluetooth.getDevices();
-const previous=devices.find(d=>BLE_NAMES.some(n=>
-(d.name||"").toUpperCase().includes(n)
-));
-
-if(previous){
-bleDevice=previous;
-bleDevice.addEventListener("gattserverdisconnected",()=>{
-bleServer=null;
-bleCharacteristic=null;
-printerUI(false,"Printer terputus.");
-});
+if(bleDevice.gatt&&bleDevice.gatt.connected){
 await openPrinterConnection();
 return;
 }
-}
 
-alert("Printer belum pernah dipilih pada sesi browser ini. Tekan KONEK PRINTER IWARE.");
+await openPrinterConnection();
+
 }catch(e){
-console.error(e);
 printerUI(false,e.message);
-alert("Gagal menyambungkan ulang: "+e.message);
+logBLE("Sambung ulang gagal: "+e.message);
+alert("Gagal menyambungkan ulang:\n"+e.message);
 }
 }
 
-async function disconnectPrinter(){
+function disconnectPrinter(){
 try{
 if(bleDevice&&bleDevice.gatt&&bleDevice.gatt.connected){
 bleDevice.gatt.disconnect();
@@ -398,12 +409,13 @@ bleServer=null;
 bleCharacteristic=null;
 printerUI(false,"Printer telah diputus.");
 $("connectPrinterBtn").disabled=false;
+logBLE("Printer diputus secara manual.");
 }
 
 async function writeBLE(data){
 if(!bleCharacteristic)throw new Error("Printer belum terhubung.");
 
-const chunkSize=180;
+const chunkSize=20;
 
 for(let i=0;i<data.length;i+=chunkSize){
 const chunk=data.slice(i,i+chunkSize);
@@ -412,29 +424,24 @@ if(bleCharacteristic.properties.writeWithoutResponse&&bleCharacteristic.writeVal
 await bleCharacteristic.writeValueWithoutResponse(chunk);
 }else if(bleCharacteristic.writeValueWithResponse){
 await bleCharacteristic.writeValueWithResponse(chunk);
-}else{
+}else if(bleCharacteristic.writeValue){
 await bleCharacteristic.writeValue(chunk);
+}else{
+throw new Error("Characteristic tidak mendukung WRITE.");
 }
 
-await new Promise(resolve=>setTimeout(resolve,25));
+await new Promise(resolve=>setTimeout(resolve,20));
 }
-}
-
-function textBytes(text){
-return new TextEncoder().encode(text);
 }
 
 function receiptPlainText(r,type){
 const holder=document.createElement("div");
 holder.innerHTML=buildReceipt(r,type);
-let text=(holder.innerText||holder.textContent||"").replace(/\r/g,"");
-
-text=text
+return (holder.innerText||holder.textContent||"")
+.replace(/\r/g,"")
 .replace(/[ \t]+\n/g,"\n")
 .replace(/\n{3,}/g,"\n\n")
 .trim();
-
-return text;
 }
 
 function makeEscPos(text){
@@ -443,15 +450,18 @@ const init=new Uint8Array([0x1b,0x40]);
 const alignLeft=new Uint8Array([0x1b,0x61,0x00]);
 const normal=new Uint8Array([0x1b,0x21,0x00]);
 const feed=new Uint8Array([0x0a,0x0a,0x0a,0x0a]);
-
 const body=encoder.encode(text+"\n");
-const output=new Uint8Array(init.length+alignLeft.length+normal.length+body.length+feed.length);
+const parts=[init,alignLeft,normal,body,feed];
 
+let length=0;
+parts.forEach(p=>length+=p.length);
+
+const output=new Uint8Array(length);
 let offset=0;
-for(const part of [init,alignLeft,normal,body,feed]){
-output.set(part,offset);
-offset+=part.length;
-}
+parts.forEach(p=>{
+output.set(p,offset);
+offset+=p.length;
+});
 return output;
 }
 
@@ -464,11 +474,10 @@ await openPrinterConnection();
 }
 
 printerBusy=true;
-
 try{
-const text=receiptPlainText(r,type);
-const bytes=makeEscPos(text);
+const bytes=makeEscPos(receiptPlainText(r,type));
 await writeBLE(bytes);
+logBLE("Data nota berhasil dikirim ke printer.");
 return true;
 }finally{
 printerBusy=false;
@@ -487,17 +496,19 @@ if(!bleCharacteristic)await openPrinterConnection();
 const testText=
 "JUNIOR CELL\n"+
 "SERVICE HANDPHONE\n"+
-"TEST PRINT IWARE C58\n"+
+"TEST PRINT RPP02N\n"+
 "------------------------------\n"+
-"Printer BLE berhasil terhubung\n"+
-"Tes koneksi dan cetak\n"+
+"TES KONEKSI BLUETOOTH\n"+
+"PRINTER IWARE C58\n"+
 "------------------------------\n"+
 "TERIMA KASIH\n";
 
 await writeBLE(makeEscPos(testText));
+logBLE("Test print berhasil dikirim.");
 alert("Perintah TEST PRINT berhasil dikirim.");
 }catch(e){
 console.error(e);
+logBLE("Test print gagal: "+e.message);
 alert("Test print gagal:\n"+e.message);
 }
 }
@@ -629,7 +640,8 @@ if(!r)return;
 
 if(r.status==="Dibatalkan"){
 alert("Service yang dibatalkan tidak dapat diubah statusnya.");
-renderServices();return;
+renderServices();
+return;
 }
 
 const oldStatus=r.status;
@@ -637,7 +649,8 @@ if(oldStatus===s)return;
 
 if(s==="Selesai"){
 if(!confirm("Ubah status service menjadi SELESAI?\n\nTekan OK untuk menyimpan dan mencetak nota otomatis.")){
-renderServices();return;
+renderServices();
+return;
 }
 }
 
@@ -653,23 +666,26 @@ if(s!=="Selesai"&&oldStatus==="Selesai")delete r.finishedAt;
 if(!save()){
 r.status=oldStatus;
 r.history=oldHistory;
-if(oldFinished)r.finishedAt=oldFinished;else delete r.finishedAt;
+if(oldFinished)r.finishedAt=oldFinished;
+else delete r.finishedAt;
 return;
 }
 
 renderAll();
 
 if(s==="Selesai"){
-if(bleCharacteristic){
+if(!bleCharacteristic){
+alert("Status berhasil disimpan.\nPrinter belum terhubung. Hubungkan printer di Pengaturan, lalu gunakan PREVIEW AMBIL.");
+return;
+}
+
 try{
 await printReceiptBLE(r,"pickup");
 alert("Status berhasil diperbarui dan nota sudah dikirim ke printer.");
 }catch(e){
 console.error(e);
+logBLE("Cetak otomatis gagal: "+e.message);
 alert("Status berhasil diperbarui, tetapi cetak BLE gagal:\n"+e.message+"\n\nSilakan cetak manual melalui PREVIEW AMBIL.");
-}
-}else{
-alert("Status berhasil diperbarui.\nPrinter belum terhubung. Gunakan PREVIEW AMBIL untuk mencetak manual.");
 }
 }
 }
@@ -863,7 +879,7 @@ reader.readAsText(f);
 function renderAll(){renderDashboard();renderServices();renderReports()}
 $("month").value=new Date().getFullYear()+"-"+String(new Date().getMonth()+1).padStart(2,"0");
 renderAll();
-printerUI(false,"Hubungkan printer BLE untuk mulai mencetak.");
+printerUI(false,"Printer RPP02N belum dihubungkan.");
 </script>
 </body>
 </html>
