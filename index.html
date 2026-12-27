@@ -182,7 +182,7 @@ hr{border:0;border-top:1px solid var(--border);margin:15px 0}
 <div class="modal-body"><div id="previewPaper" class="paper"></div></div>
 <div class="modal-foot">
 <button class="muted" onclick="closePreview()">KEMBALI</button>
-<button class="primary" id="printButton" onclick="confirmPrint()">PRINT 58MM</button>
+<button class="primary" id="printButton" onclick="confirmPrint()">PRINT</button>
 </div>
 </div>
 </div>
@@ -343,7 +343,6 @@ async function printReceiptBLE(r,type){
 if(printerBusy)throw new Error("Printer sedang mencetak pekerjaan lain.");
 printerBusy=true;
 try{
-/* Sambungkan ulang perangkat yang sama jika koneksi terputus. */
 if(!bleDevice)throw new Error("Belum ada printer yang dipilih. Hubungkan printer dari Pengaturan terlebih dahulu.");
 if(!bleDevice.gatt.connected||!bleCharacteristic)await openPrinterConnection();
 const bytes=makeEscPos(receiptPlainText(r,type));
@@ -496,26 +495,31 @@ $("previewModal").classList.add("open");
 }
 function closePreview(){pendingPrint=null;$("previewModal").classList.remove("open")}
 async function confirmPrint(){
-if(!pendingPrint)return;
+if(!pendingPrint||printerBusy)return;
 const job={...pendingPrint},r=services.find(x=>x.id===job.id);
 if(!r){closePreview();return}
 if(job.type==="pickup"&&(r.status!=="Selesai"||r.picked)){alert("Status pengambilan sudah berubah. Periksa kembali data service.");closePreview();return}
 const btn=$("printButton");
-btn.disabled=true;btn.textContent="MENGIRIM NOTA...";
+btn.disabled=true;
+btn.textContent="MENGIRIM NOTA...";
 try{
-/* Ini mengirim langsung ke printer BLE. Tidak memanggil window.print(). */
+/* Pengiriman langsung ke printer BLE. Tidak membuka dialog cetak Android. */
 await printReceiptBLE(r,job.type);
 if(job.type==="pickup"){
-r.picked=true;r.pickedAt=new Date().toISOString();
+r.picked=true;
+r.pickedAt=new Date().toISOString();
 if(!save()){r.picked=false;delete r.pickedAt}
 }
-closePreview();renderAll();
+closePreview();
+renderAll();
 alert("Nota berhasil dikirim ke printer.");
 }catch(e){
-console.error(e);logBLE("Cetak nota gagal: "+e.message);
+console.error(e);
+logBLE("Cetak nota gagal: "+e.message);
 alert("Cetak gagal:\n"+e.message+"\n\nPeriksa koneksi printer di Pengaturan.");
 }finally{
-btn.disabled=false;btn.textContent="PRINT 58MM";
+btn.disabled=false;
+btn.textContent="PRINT";
 }
 }
 
@@ -562,7 +566,9 @@ reader.readAsText(f);
 }
 function renderAll(){renderDashboard();renderServices();renderReports()}
 $("month").value=new Date().getFullYear()+"-"+String(new Date().getMonth()+1).padStart(2,"0");
-renderAll();printerUI(false,"Belum ada perangkat printer dipilih.");checkBrowser();
+renderAll();
+printerUI(false,"Belum ada perangkat printer dipilih.");
+checkBrowser();
 </script>
 </body>
 </html>
