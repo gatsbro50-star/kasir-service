@@ -518,20 +518,93 @@ const old=r.warrantyDays;r.warrantyDays=days;if(!save()){r.warrantyDays=old;retu
 renderAll();alert(days===0?"Garansi diubah menjadi tanpa garansi.":"Garansi "+days+" hari. Berlaku sampai: "+dateOnly(warrantyEnd(r)));
 }
 
-/* UPDATE STATUS - TIDAK ADA CETAK OTOMATIS */
+/* UPDATE STATUS - BIAYA DAN GARANSI OPSIONAL, TANPA CETAK OTOMATIS */
 async function updateStatus(id,s){
 const r=services.find(x=>x.id===id);if(!r)return;
-if(r.status==="Dibatalkan"){alert("Service yang dibatalkan tidak dapat diubah statusnya.");renderServices();return}
-const oldStatus=r.status;if(oldStatus===s)return;
-if(s==="Selesai"&&!confirm("Ubah status service menjadi SELESAI?\n\nBiaya final dan garansi bisa diedit setelah status disimpan.\n\nNota tidak akan dicetak otomatis.")){renderServices();return}
-const oldHistory=Array.isArray(r.history)?r.history.slice():[],oldFinished=r.finishedAt;
-r.status=s;r.history=oldHistory.concat([{status:s,date:new Date().toISOString()}]);
-if(s==="Selesai"&&oldStatus!=="Selesai")r.finishedAt=new Date().toISOString();
-if(s!=="Selesai"&&oldStatus==="Selesai")delete r.finishedAt;
-if(!save()){r.status=oldStatus;r.history=oldHistory;if(oldFinished)r.finishedAt=oldFinished;else delete r.finishedAt;return}
-renderAll();
+
+if(r.status==="Dibatalkan"){
+alert("Service yang dibatalkan tidak dapat diubah statusnya.");
+renderServices();
+return;
+}
+
+const oldStatus=r.status;
+if(oldStatus===s)return;
+
+let newCost=r.cost;
+let newWarranty=r.warrantyDays||0;
+
 if(s==="Selesai"){
-alert("Status berhasil diubah menjadi SELESAI.\n\nSilakan edit biaya final dan garansi terlebih dahulu. Setelah selesai, cetak nota melalui PREVIEW AMBIL.");
+if(!confirm("Ubah status service menjadi SELESAI?\n\nTotal biaya dan garansi bisa diisi sekarang, tetapi keduanya opsional.\n\nNota tidak akan dicetak otomatis.")){
+renderServices();
+return;
+}
+
+const biaya=prompt(
+"TOTAL BIAYA SERVICE (OPSIONAL)\n\nMasukkan nominal biaya final.\nTekan Batal atau kosongkan jika ingin melewati:",
+r.cost??""
+);
+
+if(biaya!==null&&biaya.trim()!==""){
+if(Number.isFinite(Number(biaya))&&Number(biaya)>=0){
+newCost=Number(biaya);
+}else{
+alert("Nominal biaya tidak valid. Biaya sebelumnya tetap digunakan.");
+}
+}
+
+const garansi=prompt(
+"MASA GARANSI (OPSIONAL)\n\n0 = Tanpa garansi\n3 = Garansi 3 hari\n7 = Garansi 7 hari\n30 = Garansi 30 hari\n\nTekan Batal atau kosongkan jika ingin melewati:",
+String(r.warrantyDays||0)
+);
+
+if(garansi!==null&&garansi.trim()!==""){
+const days=Number(garansi);
+if([0,3,7,30].includes(days)){
+newWarranty=days;
+}else{
+alert("Pilihan garansi tidak valid. Garansi sebelumnya tetap digunakan.");
+}
+}
+}
+
+const oldHistory=Array.isArray(r.history)?r.history.slice():[];
+const oldFinished=r.finishedAt;
+const oldCost=r.cost;
+const oldWarranty=r.warrantyDays;
+
+r.status=s;
+r.history=oldHistory.concat([{status:s,date:new Date().toISOString()}]);
+
+if(s==="Selesai"&&oldStatus!=="Selesai"){
+r.finishedAt=new Date().toISOString();
+r.cost=newCost;
+r.warrantyDays=newWarranty;
+}
+
+if(s!=="Selesai"&&oldStatus==="Selesai"){
+delete r.finishedAt;
+}
+
+if(!save()){
+r.status=oldStatus;
+r.history=oldHistory;
+r.cost=oldCost;
+r.warrantyDays=oldWarranty;
+if(oldFinished)r.finishedAt=oldFinished;
+else delete r.finishedAt;
+return;
+}
+
+renderAll();
+
+if(s==="Selesai"){
+alert(
+"STATUS BERHASIL DIUBAH MENJADI SELESAI.\n\n"+
+"Total biaya: "+costText(r)+"\n"+
+"Garansi: "+(r.warrantyDays?r.warrantyDays+" hari":"Tanpa garansi")+
+"\n\nNota dapat dicetak secara manual melalui PREVIEW AMBIL."
+);
 }
 }
 
