@@ -517,11 +517,13 @@ const days=Number(p);if(![0,3,7,30].includes(days)){alert("Pilihan hanya 0, 3, 7
 const old=r.warrantyDays;r.warrantyDays=days;if(!save()){r.warrantyDays=old;return}
 renderAll();alert(days===0?"Garansi diubah menjadi tanpa garansi.":"Garansi "+days+" hari. Berlaku sampai: "+dateOnly(warrantyEnd(r)));
 }
+
+/* UPDATE STATUS - TIDAK ADA CETAK OTOMATIS */
 async function updateStatus(id,s){
 const r=services.find(x=>x.id===id);if(!r)return;
 if(r.status==="Dibatalkan"){alert("Service yang dibatalkan tidak dapat diubah statusnya.");renderServices();return}
 const oldStatus=r.status;if(oldStatus===s)return;
-if(s==="Selesai"&&!confirm("Ubah status service menjadi SELESAI?\n\nTekan OK untuk menyimpan dan mencetak nota otomatis.")){renderServices();return}
+if(s==="Selesai"&&!confirm("Ubah status service menjadi SELESAI?\n\nBiaya final dan garansi bisa diedit setelah status disimpan.\n\nNota tidak akan dicetak otomatis.")){renderServices();return}
 const oldHistory=Array.isArray(r.history)?r.history.slice():[],oldFinished=r.finishedAt;
 r.status=s;r.history=oldHistory.concat([{status:s,date:new Date().toISOString()}]);
 if(s==="Selesai"&&oldStatus!=="Selesai")r.finishedAt=new Date().toISOString();
@@ -529,10 +531,10 @@ if(s!=="Selesai"&&oldStatus==="Selesai")delete r.finishedAt;
 if(!save()){r.status=oldStatus;r.history=oldHistory;if(oldFinished)r.finishedAt=oldFinished;else delete r.finishedAt;return}
 renderAll();
 if(s==="Selesai"){
-if(!bleCharacteristic||!bleDevice||!bleDevice.gatt.connected){alert("Status berhasil disimpan. Printer belum terhubung. Hubungkan printer di Pengaturan, lalu cetak melalui PREVIEW AMBIL.");return}
-try{await printReceiptBLE(r,"pickup");alert("Status berhasil diperbarui dan nota berhasil dikirim ke printer.")}catch(e){logBLE("Cetak otomatis gagal: "+e.message);alert("Status berhasil disimpan, tetapi cetak otomatis gagal:\n"+e.message+"\n\nSilakan buka PREVIEW AMBIL untuk mencetak.")}
+alert("Status berhasil diubah menjadi SELESAI.\n\nSilakan edit biaya final dan garansi terlebih dahulu. Setelah selesai, cetak nota melalui PREVIEW AMBIL.");
 }
 }
+
 function cancelService(id){
 const r=services.find(x=>x.id===id);if(!r)return;
 if(!confirm("Batalkan service "+r.code+"? Data tetap tersimpan dan status menjadi DIBATALKAN."))return;
